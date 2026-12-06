@@ -120,8 +120,14 @@
 .press-book .lang-en{display:none}
 .press-book:has(.lang-pick-en:checked) .lang-es{display:none}
 .press-book:has(.lang-pick-en:checked) .lang-en{display:block}
-.press-book:has(.lang-pick-en:checked) a.btn.lang-en{display:inline-flex}
 .press-book:has(.lang-pick-en:checked) a.press-sample.lang-en{display:inline}
+.press-book:has(.lang-pick-en:checked) .press-buy.lang-en{display:flex}
+.press-buy{display:flex;flex-direction:column;align-items:flex-start;gap:.28rem;margin:0}
+.press-buy .btn.is-pending{background:transparent;border-style:dashed;color:var(--navy);cursor:default}
+.press-buy .btn.is-pending:hover{background:transparent;border-color:var(--navy);color:var(--navy);transform:none}
+.buy-via{font-family:var(--mono);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+html[data-region="latam"] .buy-world{display:none !important}
+html[data-region="world"] .buy-latam{display:none !important}
 .press-price{
   display:flex;
   justify-content:space-between;
