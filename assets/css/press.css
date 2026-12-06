@@ -1,0 +1,166 @@
+/* SPICe Press — ficha de la serie. Usa las variables de styles.css. */
+.press-hero{
+  position:relative;
+  background:linear-gradient(155deg,var(--navy-deep),var(--navy) 55%,var(--navy-soft));
+  color:var(--cream);
+  padding:clamp(3.2rem,7vw,5.2rem) 0 clamp(2.8rem,6vw,4.2rem);
+  overflow:hidden;
+}
+.press-hero .topo{position:absolute;inset:0;stroke:var(--teal);opacity:.14;pointer-events:none}
+.press-hero .wrap{position:relative;z-index:1}
+.press-hero h1{
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:clamp(2.6rem,6vw,4.6rem);
+  line-height:.98;
+  letter-spacing:-.03em;
+  max-width:14ch;
+  margin:16px 0 18px;
+}
+.press-hero h1 em{font-style:italic;color:var(--ochre)}
+.press-hero .lead{
+  font-size:clamp(1.05rem,1.5vw,1.2rem);
+  color:rgba(255,251,220,.84);
+  max-width:46ch;
+  margin:0 0 1.6rem;
+}
+.press-hero-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.6rem 1.4rem;
+  font-family:var(--mono);
+  font-size:.72rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--sage);
+}
+
+.press-shelf{padding:clamp(2.2rem,5vw,3.4rem) 0 clamp(3rem,6vw,4.5rem)}
+.press-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:clamp(1.1rem,2.4vw,1.6rem);
+  list-style:none;
+}
+.press-book{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:22px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+}
+.press-plate{
+  background:#f7f1e6;
+  display:flex;
+  justify-content:center;
+  padding:clamp(1rem,2vw,1.4rem) 1rem .2rem;
+}
+.press-plate img{
+  width:min(100%,340px);
+  height:auto;
+  border-radius:2px;
+  box-shadow:0 22px 40px -28px rgba(25,31,57,.7);
+}
+.press-body{padding:1.15rem 1.25rem 1.35rem;display:flex;flex-direction:column;gap:.7rem;flex:1}
+.press-kicker{
+  font-family:var(--mono);
+  font-size:.68rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--teal);
+}
+.press-book h2{
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:clamp(1.7rem,2.4vw,2.15rem);
+  line-height:1.05;
+  letter-spacing:-.02em;
+  margin:0;
+}
+.press-sub{
+  font-family:var(--serif);
+  font-style:italic;
+  color:var(--ink-soft);
+  margin:0;
+  font-size:1.05rem;
+}
+.press-desc{margin:0;color:var(--ink);font-size:.98rem;line-height:1.6}
+.press-index{margin:0}
+.press-index summary{
+  cursor:pointer;
+  font-family:var(--mono);
+  font-size:.7rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--teal);
+}
+.press-index ol{margin:.55rem 0 0;padding-left:1.15rem;color:var(--ink-soft);font-size:.9rem}
+.press-index li{margin:.15rem 0}
+.press-switch{display:flex;gap:.4rem;align-items:center}
+.press-switch input{
+  position:absolute;
+  width:1px;height:1px;
+  overflow:hidden;
+  clip:rect(0 0 0 0);
+}
+.press-switch label{
+  font-size:.82rem;
+  font-weight:600;
+  padding:.35rem .7rem;
+  border-radius:999px;
+  border:1px solid var(--line);
+  color:var(--ink-soft);
+  cursor:pointer;
+}
+.press-switch input:focus-visible + label{outline:3px solid var(--ochre-dim);outline-offset:2px}
+.press-switch input:checked + label{background:var(--navy);border-color:var(--navy);color:var(--cream)}
+.press-book .lang-en{display:none}
+.press-book:has(.lang-pick-en:checked) .lang-es{display:none}
+.press-book:has(.lang-pick-en:checked) .lang-en{display:block}
+.press-book:has(.lang-pick-en:checked) a.btn.lang-en{display:inline-flex}
+.press-book:has(.lang-pick-en:checked) a.press-sample.lang-en{display:inline}
+.press-price{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:1rem;
+  margin:0;
+  padding-top:.35rem;
+  border-top:1px dashed var(--line);
+  font-family:var(--serif);
+  font-size:1.25rem;
+}
+.press-price span{
+  font-family:var(--mono);
+  font-size:.68rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+}
+.press-actions{display:flex;flex-wrap:wrap;gap:.55rem .8rem;align-items:center;margin-top:auto}
+.press-actions .btn{padding:11px 18px}
+.press-sample{font-size:.9rem;color:var(--teal);text-decoration:underline;text-underline-offset:.18em}
+.press-sample:hover{color:var(--navy)}
+.press-note{
+  margin-top:clamp(1.6rem,3vw,2.2rem);
+  background:var(--cream);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:1.1rem 1.25rem;
+  color:var(--ink-soft);
+  font-size:.95rem;
+  max-width:72ch;
+}
+.press-note strong{color:var(--ink);font-weight:600}
+
+@media(max-width:860px){
+  .press-grid{grid-template-columns:1fr}
+  .press-plate img{width:min(100%,380px)}
+}
+@media(max-width:480px){
+  .press-body{padding:1rem 1rem 1.15rem}
+  .press-plate img{width:min(100%,92vw)}
+}
