@@ -148,6 +148,12 @@
   force = true
 
 [[redirects]]
+  from = "/press"
+  to = "/press.html"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/privacidad"
   to = "/privacidad.html"
   status = 301

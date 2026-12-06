@@ -12,7 +12,7 @@ const path = require("path");
 const ROOT = path.resolve(__dirname, "..");
 const PARTIAL = path.join(ROOT, "partials", "site-header.html");
 const CSS_TAG = '<link rel="stylesheet" href="/assets/css/site-header.css">';
-const JS_TAG = '<script src="/assets/js/site-header.js?v=20261008e" defer></script>';
+const JS_TAG = '<script src="/assets/js/site-header.js?v=20261206a" defer></script>';
 const MARKER = /<!-- SITE-HEADER:START -->[\s\S]*?<!-- SITE-HEADER:END -->/;
 
 function walkHtml(dir, out) {

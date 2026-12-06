@@ -8,7 +8,7 @@
     else start();
   }
 })(function () {
-  var NARROW = "(max-width: 900px)";
+  var NARROW = "(max-width: 1100px)";
   var COARSE = "(hover: none), (pointer: coarse)";
 
   function isTapMode(match) {
