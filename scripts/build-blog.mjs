@@ -415,7 +415,7 @@ function faviconAndFonts() {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,600&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/styles.css">
-<link rel="stylesheet" href="/assets/css/la-ciencia.css">
+<link rel="stylesheet" href="/assets/css/la-ciencia.css?v=20261220a">
 <link rel="alternate" type="application/rss+xml" title="La ciencia del suelo — SPICe Agro" href="${SITE}/la-ciencia/feed.xml">
 <link rel="stylesheet" href="/assets/css/site-header.css">
 <script src="/assets/js/site-header.js?v=20261008e" defer></script>`;

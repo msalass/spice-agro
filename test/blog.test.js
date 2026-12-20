@@ -43,6 +43,7 @@ describe("blog La ciencia", function () {
       const slug = name.replace(/\.md$/, "");
       assert.match(index, new RegExp('href="/la-ciencia/' + slug + '\\.html"'));
     }
+    assert.match(index, /href="\/assets\/css\/la-ciencia\.css\?v=20261220a"/);
     assert.match(index, /lista-regenerativa/);
     assert.match(index, /GTM-PP99D648/);
     assert.doesNotMatch(index, /trysoro|soro-skel|soro-blog/i);
@@ -60,6 +61,7 @@ describe("blog La ciencia", function () {
       assert.match(html, /"jobTitle":"PhD en Geoquímica, Fundador de SPICe Lab"/);
       assert.match(html, /"@type":"BreadcrumbList"/);
       assert.match(html, /"inLanguage":"es-CL"/);
+      assert.match(html, /href="\/assets\/css\/la-ciencia\.css\?v=20261220a"/);
       assert.match(html, /class="author-bio"/);
       assert.match(html, /fetchpriority="high"/);
       assert.match(html, /width="1536" height="1024" decoding="async" fetchpriority="high"/);
