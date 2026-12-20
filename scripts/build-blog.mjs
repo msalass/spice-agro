@@ -609,7 +609,7 @@ function serviceLinksFor(post) {
   };
 
   if (
-    /suelo|ph|cic|fosforo|muestre|analisis|acidez|encal|laboratorio|trumao|andisol|cation|nutrient|compact|drenaje|infiltr|compost|materia organica/.test(
+    /suelo|\bph\b|\bcic\b|fosforo|muestre|analisis|acidez|encal|laboratorio|trumao|andisol|cation|nutrient|compact|drenaje|infiltr|compost|materia organica/.test(
       hay
     )
   ) {

@@ -90,6 +90,20 @@ describe("blog La ciencia", function () {
     }
   });
 
+  it("los enlaces de servicio no confunden ciclo con CIC", function () {
+    const cic = fs.readFileSync(path.join(ARTICLES, "que-es-cic-del-suelo.html"), "utf8");
+    const ph = fs.readFileSync(path.join(ARTICLES, "como-medir-ph-del-suelo.html"), "utf8");
+    const costos = fs.readFileSync(path.join(ARTICLES, "registrar-costos-produccion-horticola.html"), "utf8");
+    const services = (html) => {
+      const match = html.match(/<aside class="article-services"[\s\S]*?<\/aside>/);
+      assert.ok(match, "article-services");
+      return match[0];
+    };
+    assert.match(services(cic), /href="\/analisis-de-suelo.html"/);
+    assert.match(services(ph), /href="\/analisis-de-suelo.html"/);
+    assert.doesNotMatch(services(costos), /href="\/analisis-de-suelo.html"/);
+  });
+
   it("los artículos pilar publican FAQ visible y FAQPage", function () {
     const pillars = [
       "compost-maduro-versus-inmaduro",
