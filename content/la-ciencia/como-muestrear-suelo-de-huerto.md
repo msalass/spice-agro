@@ -5,6 +5,13 @@ date: "2026-09-20T03:42:42.084+00:00"
 description: "Aprende cómo muestrear suelo de huerto para lograr análisis confiables: define zonas, profundidad, recorrido y manejo de la muestra antes del laboratorio."
 image: "/assets/img/la-ciencia/como-muestrear-suelo-de-huerto-cover.webp"
 image_alt: "Cómo muestrear suelo de huerto sin falsear análisis"
+faq:
+  - q: "¿Qué debe representar una muestra de suelo de huerto?"
+    a: "Una muestra representa una unidad de manejo: una superficie con condiciones, uso e historial similares. No mezcle un sector que recibió compost con otro que fue pradera o que estuvo bajo invernadero, aunque estén a pocos metros."
+  - q: "¿Cómo se toma una muestra compuesta en un huerto pequeño?"
+    a: "Delimite una unidad homogénea, recorra el sector en zigzag y junte varias submuestras a la profundidad de cultivo. Retire mulch y residuos, mezcle en un balde limpio, reduzca la mezcla y envásela rotulada con fecha, sector, profundidad y cultivo anterior."
+  - q: "¿Cuáles son los errores que vuelven inútil un buen análisis?"
+    a: "Mezclar zonas distintas, muestrear solo la superficie, tomar tierra junto a la entrada del invernadero o cerca de una pila de enmiendas, y entregar una bolsa sin profundidad, ubicación o fecha. Un promedio de sectores diferentes puede no existir en ninguna cama."
 ---
 
 Un análisis de suelo puede orientar el diseño completo de un huerto o inducir decisiones equivocadas desde el inicio. La diferencia no está solo en el laboratorio: comienza en terreno. Saber cómo muestrear suelo de huerto permite que el resultado represente realmente la cama de cultivo, el invernadero o el sector productivo que se quiere manejar.

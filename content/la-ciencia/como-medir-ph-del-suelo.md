@@ -5,6 +5,13 @@ date: "2026-08-22T09:27:29.767+00:00"
 description: "Aprende cómo medir pH del suelo, tomar muestras representativas e interpretar los resultados para corregir con precisión tu huerto productivo con criterio."
 image: "/assets/img/la-ciencia/como-medir-ph-del-suelo-cover.webp"
 image_alt: "Cómo medir pH del suelo y decidir qué corregir"
+faq:
+  - q: "¿Cuál es un pH adecuado para hortalizas?"
+    a: "Como referencia operativa, un rango entre 6,0 y 6,8 favorece la disponibilidad de nutrientes para la mayor parte de las hortalizas. No es una regla rígida ni reemplaza un análisis completo. Bajo 5,5 aumenta el riesgo de toxicidad por aluminio y baja el fósforo disponible; sobre 7,5 pueden quedar menos accesibles hierro, zinc, manganeso y fósforo."
+  - q: "¿Cómo se mide el pH del suelo sin falsear el resultado?"
+    a: "El error más frecuente está en la muestra, no en el aparato. Divida el huerto en unidades homogéneas, recorra en zigzag y tome entre 8 y 12 submuestras de los primeros 15 a 20 cm. Para seguimiento, use un medidor calibrado sobre una suspensión de suelo y agua destilada. Para decidir una corrección importante, el análisis de laboratorio es la referencia."
+  - q: "¿Basta con el pH para decidir si hay que encalar?"
+    a: "No. Un pH entre 5,5 y 6,0 puede funcionar si el suelo tiene buena materia orgánica, pero conviene revisar calcio, magnesio y saturación de bases antes de actuar. La cal dolomítica no debe aplicarse por defecto si el magnesio ya es alto. El pH abre el diagnóstico; no lo cierra."
 ---
 
 Un pH de 5,2 y un pH de 6,5 pueden separar un cultivo que apenas sobrevive de otro que aprovecha el abonado, desarrolla raíces sanas y entrega cosechas vendibles. Por eso, aprender **cómo medir pH del suelo** no consiste solo en introducir una sonda en la tierra: consiste en obtener un dato que represente de verdad la zona de cultivo y que permita decidir si hace falta intervenir.

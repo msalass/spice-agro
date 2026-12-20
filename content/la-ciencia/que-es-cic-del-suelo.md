@@ -5,6 +5,13 @@ date: "2026-08-23T09:27:32.081+00:00"
 description: "Aprende qué es CIC del suelo, cómo se interpreta en un análisis y qué decisiones tomar para mejorar nutrición, estructura y rendimiento del huerto real."
 image: "/assets/img/la-ciencia/que-es-cic-del-suelo-cover.webp"
 image_alt: "Qué es la CIC del suelo y cómo usarla bien"
+faq:
+  - q: "¿Qué es la CIC del suelo?"
+    a: "La CIC es la capacidad de intercambio catiónico: cuántos cationes puede retener un suelo en sus superficies con carga negativa e intercambiar después con la solución para que las raíces los absorban. Suele expresarse en cmol(+)/kg o meq/100 g, unidades equivalentes en la práctica."
+  - q: "¿Una CIC alta significa que el suelo es fértil?"
+    a: "No necesariamente. Una CIC alta indica más capacidad de reserva, pero esas plazas pueden estar ocupadas por aluminio, hidrógeno, sodio o un exceso de magnesio. El dato relevante no es solo la capacidad total, sino qué cationes la ocupan y cómo se lee junto con pH, saturación de bases, materia orgánica y textura."
+  - q: "¿Se puede subir la CIC de un huerto de un día para otro?"
+    a: "No hay un producto que transforme de inmediato una CIC baja en una alta. La fracción mineral cambia muy lentamente. La materia orgánica estable, las raíces vivas, la cobertura y menos laboreo agresivo pueden mejorar gradualmente la capacidad funcional del sistema."
 ---
 
 Un abonado puede parecer correcto sobre el papel y, aun así, perder eficiencia en el suelo. Se aplica potasio, calcio o magnesio, pero el cultivo no responde como se esperaba. A menudo, la pregunta no es solo cuánto nutriente se ha aportado, sino dónde y con qué fuerza puede retenerlo el suelo. Entender **qué es la CIC del suelo** permite pasar de aplicar insumos por intuición a diseñar una fertilidad medible.

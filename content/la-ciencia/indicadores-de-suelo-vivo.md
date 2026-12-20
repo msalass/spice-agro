@@ -5,6 +5,13 @@ date: "2026-08-21T19:57:33.625+00:00"
 description: "Aprende a leer indicadores de suelo vivo y convierte datos de campo y laboratorio en decisiones para un huerto biointensivo rentable del sur de Chile."
 image: "/assets/img/la-ciencia/indicadores-de-suelo-vivo-cover.webp"
 image_alt: "Indicadores de suelo vivo que sí debes medir"
+faq:
+  - q: "¿Qué indicadores de suelo vivo conviene medir primero?"
+    a: "Infiltración y estructura, raíces y actividad biológica, materia orgánica y carbono activo, pH, CIC y balance de cationes, además de fósforo disponible, sales y micronutrientes cuando el cultivo o el invernadero lo piden. Ningún indicador cuenta toda la historia por sí solo."
+  - q: "¿Las lombrices bastan para decir que el suelo está vivo?"
+    a: "No. Las lombrices aportan información, pero una lombriz no certifica un suelo equilibrado y su ausencia puntual no demuestra que el suelo esté muerto. Las raíces son el indicador biológico más útil porque muestran la respuesta integrada del cultivo."
+  - q: "¿Por qué una cama oscura y con compost puede seguir fallando?"
+    a: "Porque el aspecto no demuestra infiltración, aireación ni nutrición disponible. En el sur de Chile, una semana de lluvia puede estancar el agua y dejar a las raíces sin oxígeno aunque la cama se vea oscura y suelta. Hay que cruzar observación de cama, respuesta del cultivo y datos de laboratorio."
 ---
 
 Una cama de cultivo puede verse oscura, suelta y cubierta de compost, pero seguir fallando cuando llega una semana de lluvia en el sur de Chile. El agua se estanca, las raíces pierden oxígeno, la lechuga frena su crecimiento y el productor responde agregando más insumos. Los indicadores de suelo vivo evitan esa reacción intuitiva: permiten identificar qué proceso está limitado antes de gastar dinero en una enmienda que quizá no resuelve el problema.

@@ -55,8 +55,16 @@ describe("blog La ciencia", function () {
       assert.match(html, /<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">/);
       assert.match(html, new RegExp('rel="canonical" href="https://agro.spicelab.cl/la-ciencia/' + slug + '\\.html"'));
       assert.match(html, /"@type":"BlogPosting"/);
+      assert.match(html, /"@type":"Person"/);
+      assert.match(html, /"name":"Dr. Marcos Salas-Saavedra"/);
+      assert.match(html, /"jobTitle":"PhD en Geoquímica, Fundador de SPICe Lab"/);
       assert.match(html, /"@type":"BreadcrumbList"/);
       assert.match(html, /"inLanguage":"es-CL"/);
+      assert.match(html, /class="author-bio"/);
+      assert.match(html, /fetchpriority="high"/);
+      assert.match(html, /width="1536" height="1024" decoding="async" fetchpriority="high"/);
+      assert.match(html, /class="article-services"/);
+      assert.match(html, /href="\/analisis-de-suelo.html"|href="\/huerto-rentable.html"|href="\/seminario-suelo-vivo.html"|href="\/academia.html"/);
       assert.match(html, /property="og:type" content="article"/);
       assert.match(html, /name="twitter:card" content="summary_large_image"/);
       assert.match(html, /GTM-PP99D648/);
@@ -77,6 +85,70 @@ describe("blog La ciencia", function () {
       const text = fs.readFileSync(file, "utf8");
       assert.doesNotMatch(text, /trysoro\.com/i, file);
       assert.doesNotMatch(text, /afocirmbqdxnkyescnev\.supabase\.co/i, file);
+    }
+  });
+
+  it("los artículos pilar publican FAQ visible y FAQPage", function () {
+    const pillars = [
+      "compost-maduro-versus-inmaduro",
+      "como-medir-ph-del-suelo",
+      "que-es-cic-del-suelo",
+      "como-muestrear-suelo-de-huerto",
+      "indicadores-de-suelo-vivo",
+      "por-que-analizar-fosforo-disponible-suelo",
+    ];
+    for (const slug of pillars) {
+      const html = fs.readFileSync(path.join(ARTICLES, slug + ".html"), "utf8");
+      assert.match(html, /class="article-faq"/);
+      assert.match(html, /"@type":"FAQPage"/);
+      const json = html.match(/<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/);
+      assert.ok(json, slug + " json-ld");
+      const data = JSON.parse(json[1]);
+      const faq = data["@graph"].find((node) => node["@type"] === "FAQPage");
+      assert.ok(faq, slug + " FAQPage");
+      assert.ok(faq.mainEntity.length >= 2 && faq.mainEntity.length <= 3, slug + " faq count");
+    }
+  });
+
+  it("llms.txt describe SPICe Agro y no publica precios de análisis", function () {
+    const llms = fs.readFileSync(path.join(ROOT, "llms.txt"), "utf8");
+    assert.match(llms, /^# SPICe Agro/m);
+    assert.match(llms, /agro\.spicelab\.cl/);
+    assert.match(llms, /South Pacific Isotope Centre SpA/);
+    assert.match(llms, /Los Ríos/);
+    for (const page of [
+      "analisis-de-suelo.html",
+      "huerto-rentable.html",
+      "huerto-rentable-35.html",
+      "huerto-rentable-55.html",
+      "seminario-suelo-vivo.html",
+      "academia.html",
+      "la-ciencia.html",
+      "la-ciencia/feed.xml",
+    ]) {
+      assert.match(llms, new RegExp(page.replace(/\./g, "\\.")));
+    }
+    assert.doesNotMatch(llms, /\$\s*\d/);
+    assert.doesNotMatch(llms, /valor(?:es)? del an[aá]lisis/i);
+  });
+
+  it("el blog generado no publica precios de análisis de suelo", function () {
+    const files = [
+      path.join(ROOT, "la-ciencia.html"),
+      path.join(ROOT, "llms.txt"),
+      path.join(ARTICLES, "feed.xml"),
+      ...pages.map((name) => path.join(ARTICLES, name)),
+    ];
+    const patterns = [
+      /an[aá]lisis de suelo[\s\S]{0,120}\$\s*\d/i,
+      /\$\s*\d[\d.\s]*\s*(?:CLP|pesos)?[\s\S]{0,80}an[aá]lisis de suelo/i,
+      /valor(?:es)? del an[aá]lisis/i,
+    ];
+    for (const file of files) {
+      const text = fs.readFileSync(file, "utf8");
+      for (const pattern of patterns) {
+        assert.doesNotMatch(text, pattern, file);
+      }
     }
   });
 

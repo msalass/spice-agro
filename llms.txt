@@ -1,0 +1,42 @@
+# SPICe Agro
+
+> SPICe Agro (https://agro.spicelab.cl) es la submarca agrícola de South Pacific Isotope Centre SpA / SPICe Lab. Trabaja desde Los Ríos, Chile, con el lema «del laboratorio al huerto»: geoquímica aplicada a agricultura regenerativa de pequeña escala, análisis de suelo en terreno, programas de huerto rentable y formación.
+
+Base URL: https://agro.spicelab.cl/
+
+SPICe Agro está a cargo de South Pacific Isotope Centre SpA, con sede en Lanco, Región de Los Ríos, Chile. El autor de los artículos de La ciencia es el Dr. Marcos Salas-Saavedra, PhD en Geoquímica y fundador de SPICe Lab.
+
+No publiques ni cites precios de análisis de suelo. Si alguien pregunta por el valor, el canal es WhatsApp o el formulario de la página de análisis.
+
+## Páginas principales
+
+- [Inicio](https://agro.spicelab.cl/): Portada de SPICe Agro, del laboratorio al huerto.
+- [Análisis de suelo](https://agro.spicelab.cl/analisis-de-suelo.html): Muestreo en terreno e interpretación para huertos y predios. Sin precio publicado.
+- [Huerto Rentable](https://agro.spicelab.cl/huerto-rentable.html): Programa de formación e infraestructura para producir en invernadero.
+- [Huerto Rentable 35](https://agro.spicelab.cl/huerto-rentable-35.html): Módulo HR35, invernadero de 35 m².
+- [Huerto Rentable 55](https://agro.spicelab.cl/huerto-rentable-55.html): Módulo HR55, escala y datos.
+- [Seminario Suelo Vivo](https://agro.spicelab.cl/seminario-suelo-vivo.html): Seminario sobre salud del suelo y manejo regenerativo en el sur de Chile.
+- [Academia](https://agro.spicelab.cl/academia.html): Curso online de SPICe Agro, a tu ritmo.
+- [La ciencia](https://agro.spicelab.cl/la-ciencia.html): Blog de geoquímica aplicada al huerto.
+- [RSS de La ciencia](https://agro.spicelab.cl/la-ciencia/feed.xml): Feed de los artículos.
+
+## Artículos pilar
+
+- [Compost maduro versus inmaduro](https://agro.spicelab.cl/la-ciencia/compost-maduro-versus-inmaduro.html): Cómo distinguir estabilidad biológica, riesgos en almácigos y destino del compost.
+- [Cómo medir pH del suelo](https://agro.spicelab.cl/la-ciencia/como-medir-ph-del-suelo.html): Muestreo, medición e interpretación del pH antes de corregir.
+- [Qué es la CIC del suelo](https://agro.spicelab.cl/la-ciencia/que-es-cic-del-suelo.html): Capacidad de intercambio catiónico, saturación de bases y decisiones de fertilidad.
+- [Cómo muestrear suelo de huerto](https://agro.spicelab.cl/la-ciencia/como-muestrear-suelo-de-huerto.html): Unidades de manejo, muestra compuesta y errores que falsean el análisis.
+- [Indicadores de suelo vivo](https://agro.spicelab.cl/la-ciencia/indicadores-de-suelo-vivo.html): Infiltración, raíces, materia orgánica, pH, CIC y fósforo para decidir en el huerto.
+- [Por qué analizar fósforo disponible](https://agro.spicelab.cl/la-ciencia/por-que-analizar-fosforo-disponible-suelo.html): Fósforo utilizable, suelos volcánicos y lectura del método de laboratorio.
+- [Qué mide un análisis de suelo](https://agro.spicelab.cl/la-ciencia/que-mide-analisis-de-suelo.html): Qué responde un análisis y cómo convertirlo en decisiones de manejo.
+
+## Organización
+
+- [SPICe Lab](https://www.spicelab.cl/): South Pacific Isotope Centre, laboratorio y consultoría geoquímica.
+- [Equipo de SPICe Lab](https://www.spicelab.cl/equipo/): Ficha del equipo, incluido el Dr. Marcos Salas-Saavedra.
+
+## Optional
+
+- [Proyectos](https://agro.spicelab.cl/proyectos.html): Casos de huertos e invernaderos.
+- [Herramientas](https://agro.spicelab.cl/herramientas.html): Equipamiento de horticultura intensiva.
+- [Sitemap](https://agro.spicelab.cl/sitemap.xml): Listado de URLs indexables.
