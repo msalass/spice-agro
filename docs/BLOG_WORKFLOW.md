@@ -1,0 +1,50 @@
+# Publicar un artículo en La ciencia
+
+El blog vive en este repositorio. Cada artículo es un Markdown con frontmatter; un solo comando regenera las páginas HTML, el índice, el sitemap y el RSS.
+
+## Comando
+
+```bash
+node scripts/build-blog.mjs
+```
+
+Eso escribe:
+
+- `la-ciencia/<slug>.html` — página del artículo
+- `la-ciencia.html` — índice con los 96+ enlaces en HTML
+- `la-ciencia/feed.xml` — RSS
+- `sitemap.xml`
+
+Netlify ejecuta el mismo comando en cada deploy.
+
+## Artículo nuevo
+
+1. Crea `content/la-ciencia/<slug>.md` con este frontmatter:
+
+```md
+---
+title: "Título del artículo"
+slug: "titulo-del-articulo"
+date: "2026-12-20T15:00:00.000Z"
+description: "Resumen de una o dos frases para SEO y el índice."
+image: "/assets/img/la-ciencia/titulo-del-articulo-cover.webp"
+image_alt: "Título del artículo"
+---
+
+Párrafo de apertura.
+
+## Un subtítulo
+
+Cuerpo en Markdown: párrafos, `##`, `###`, **negrita**, listas y [enlaces](/la-ciencia.html).
+```
+
+2. Guarda la portada en `assets/img/la-ciencia/<slug>-cover.webp` (ideal 1536×1024).
+3. Ejecuta `node scripts/build-blog.mjs`.
+4. Revisa `la-ciencia/<slug>.html` y `la-ciencia.html` en local.
+5. Haz commit de el Markdown, la imagen y los HTML generados, y push a `main`.
+
+El `slug` debe coincidir con el nombre del archivo. No publiques precios de análisis de suelo.
+
+## URLs antiguas
+
+Los enlaces `https://agro.spicelab.cl/la-ciencia.html?post=<slug>` redirigen con 301 a `/la-ciencia/<slug>.html`. El índice también redirige `?post=` y `#post=` en el navegador.

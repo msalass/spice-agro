@@ -20,6 +20,10 @@ spice-agro/
 ├── netlify.toml                # publish=".", headers, caché, 404
 ├── robots.txt
 ├── sitemap.xml
+├── content/la-ciencia/         # fuentes Markdown del blog
+├── la-ciencia/                 # artículos HTML generados + feed.xml
+├── scripts/build-blog.mjs      # regenera el blog
+├── docs/BLOG_WORKFLOW.md
 ├── .gitignore
 └── assets/
     ├── css/styles.css          # hoja única (sin cadena de @import)
@@ -47,6 +51,16 @@ spice-agro/
 - **Correo de contacto** del footer.
 - `assets/images/og-cover.jpg` (1200 × 630) para compartir en redes.
 - Colocar tu archivo **`seminario-suelo-vivo.html`** en la raíz.
+
+## Blog «La ciencia»
+
+Los artículos se escriben en `content/la-ciencia/` y se publican con:
+
+```bash
+node scripts/build-blog.mjs
+```
+
+Detalle en `docs/BLOG_WORKFLOW.md`.
 
 ## Desarrollo local
 
