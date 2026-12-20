@@ -5,6 +5,13 @@ date: "2026-12-18T02:01:42.75+00:00"
 description: "Aprende a distinguir compost maduro versus inmaduro, evitar riesgos en almácigos y camas, y decidir su uso según el estado real del material orgánico."
 image: "/assets/img/la-ciencia/compost-maduro-versus-inmaduro-cover.webp"
 image_alt: "Compost maduro versus inmaduro: cómo distinguirlos"
+faq:
+  - q: "¿Cómo sé si el compost está maduro o todavía inmaduro?"
+    a: "El compost maduro ya pasó la fase más activa de descomposición: no se recalienta con fuerza después de voltearlo, huele a tierra húmeda o bosque, y al tomarlo se siente suelto y granular, con humedad moderada. El inmaduro sigue transformándose, puede calentarse, oler a amoníaco o fermentación y competir con el cultivo por oxígeno y nitrógeno."
+  - q: "¿Puedo usar compost inmaduro en almácigos?"
+    a: "No conviene. Semillas y plántulas tienen raíces pequeñas y sensibles. Un sustrato con compost inmaduro puede mostrar germinación desuniforme, raíces poco desarrolladas o plantas que se frenan. Antes de usar un lote desconocido, haga una prueba de germinación con un recipiente de control."
+  - q: "¿El color oscuro basta para saber que el compost está listo?"
+    a: "No. Un compost puede verse café y oler bien y aun así estar inmaduro por dentro. Tampoco hay un plazo fijo de semanas: la madurez depende de la proporción de carbono y nitrógeno, el tamaño de partícula, el oxígeno, la humedad, el volumen y la temperatura. En el sur de Chile, la lluvia y el invierno pueden frenar o reactivar la pila."
 ---
 
 Un compost oscuro no siempre está listo para entrar al huerto. En la comparación compost maduro versus inmaduro, el error más caro no es obtener un material imperfecto: es incorporarlo en una cama recién preparada o usarlo en almácigos cuando todavía compite con el cultivo por oxígeno y nitrógeno. En producción biointensiva, donde cada metro cuadrado debe trabajar, el compost se evalúa por su estabilidad biológica, no solo por su apariencia.

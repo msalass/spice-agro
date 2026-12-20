@@ -5,6 +5,13 @@ date: "2026-10-19T01:55:04.512+00:00"
 description: "Entiende por qué analizar fósforo disponible evita decisiones a ciegas y permite manejar suelos volcánicos para producir hortalizas con criterio técnico."
 image: "/assets/img/la-ciencia/por-que-analizar-fosforo-disponible-suelo-cover.webp"
 image_alt: "Por qué analizar fósforo disponible en suelo"
+faq:
+  - q: "¿Por qué no basta con el fósforo total del suelo?"
+    a: "El fósforo total puede estar acumulado en minerales o formas retenidas. La pregunta productiva es cuánto puede absorber la raíz durante el ciclo. El análisis de fósforo disponible estima esa fracción accesible y debe leerse junto con pH, materia orgánica, CIC, textura e historial de manejo."
+  - q: "¿Por qué el fósforo es crítico en suelos volcánicos del sur de Chile?"
+    a: "Trumaos y otros suelos volcánicos pueden fijar fósforo con fuerza por compuestos de aluminio y hierro. Un suelo puede haber recibido aportes en temporadas anteriores y, aun así, mostrar disponibilidad insuficiente. La acidez y la alta pluviometría cambian todavía más ese ambiente químico."
+  - q: "¿El método de laboratorio importa al interpretar el fósforo?"
+    a: "Sí. No todos los análisis extraen el fósforo de la misma manera. Comparar números de métodos distintos, o copiar rangos de otra región o de agricultura extensiva, puede llevar a conclusiones erróneas. El resultado se lee con el método usado, el tipo de suelo y el cultivo proyectado."
 ---
 
 Una cama puede verse oscura, mullida y cargada de materia orgánica, pero aun así frenar el crecimiento de lechugas, brassicas o raíces. En el sur de Chile, esa contradicción suele tener una explicación química: el fósforo está en el suelo, pero no necesariamente está al alcance del cultivo. Por qué analizar fósforo disponible no es una pregunta de laboratorio para especialistas; es una decisión productiva que define si el manejo del huerto responde a datos o a suposiciones.

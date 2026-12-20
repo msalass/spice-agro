@@ -19,6 +19,12 @@ const CONTENT = path.join(ROOT, "content", "la-ciencia");
 const OUT_DIR = path.join(ROOT, "la-ciencia");
 const SITE = "https://agro.spicelab.cl";
 const ORG_ID = SITE + "/#org";
+const PERSON_ID = SITE + "/#author";
+const AUTHOR_NAME = "Dr. Marcos Salas-Saavedra";
+const AUTHOR_JOB = "PhD en Geoquímica, Fundador de SPICe Lab";
+const AUTHOR_IMAGE = "/assets/images/marcos-salas-profile.webp";
+const AUTHOR_TEAM_URL = "https://www.spicelab.cl/equipo/";
+const AUTHOR_SCHOLAR_URL = "https://scholar.google.com/citations?user=skWigjoAAAAJ";
 
 const STATIC_SITEMAP = [
   { loc: SITE + "/", lastmod: "2026-09-17", changefreq: "weekly", priority: "1.0" },
@@ -67,6 +73,69 @@ function escapeXml(value) {
   return escapeHtml(value).replace(/'/g, "&apos;");
 }
 
+function unquoteYaml(value) {
+  const trimmed = String(value).trim();
+  if (!trimmed) return "";
+  if (trimmed.startsWith('"') && trimmed.endsWith('"')) {
+    return JSON.parse(trimmed);
+  }
+  if (trimmed.startsWith("'") && trimmed.endsWith("'")) {
+    return trimmed.slice(1, -1).replace(/''/g, "'");
+  }
+  return trimmed;
+}
+
+function parseFaqBlock(lines, start, file) {
+  const faq = [];
+  let i = start;
+  let current = null;
+  while (i < lines.length) {
+    const line = lines[i];
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith("#")) {
+      i += 1;
+      continue;
+    }
+    if (/^[A-Za-z0-9_-]+:/.test(line) && !/^\s/.test(line)) break;
+    const itemQ = trimmed.match(/^-\s+q:\s*(.*)$/);
+    if (itemQ) {
+      if (current) faq.push(current);
+      current = { q: unquoteYaml(itemQ[1]), a: "" };
+      i += 1;
+      continue;
+    }
+    const qLine = trimmed.match(/^q:\s*(.*)$/);
+    if (qLine && current) {
+      current.q = unquoteYaml(qLine[1]);
+      i += 1;
+      continue;
+    }
+    const aLine = trimmed.match(/^a:\s*(.*)$/);
+    if (aLine && current) {
+      current.a = unquoteYaml(aLine[1]);
+      i += 1;
+      continue;
+    }
+    throw new Error("FAQ inválida en " + file + ": " + trimmed);
+  }
+  if (current) faq.push(current);
+  for (const item of faq) {
+    if (!item.q || !item.a) throw new Error("Cada FAQ necesita q y a en " + file);
+  }
+  return { faq, next: i };
+}
+
+function parseTags(value) {
+  if (!value) return [];
+  if (Array.isArray(value)) return value.map((item) => String(item).trim()).filter(Boolean);
+  return String(value)
+    .replace(/^\[/, "")
+    .replace(/\]$/, "")
+    .split(",")
+    .map((item) => unquoteYaml(item))
+    .filter(Boolean);
+}
+
 function parseFrontmatter(raw, file) {
   if (!raw.startsWith("---\n")) {
     throw new Error("Falta frontmatter YAML en " + file);
@@ -74,21 +143,34 @@ function parseFrontmatter(raw, file) {
   const end = raw.indexOf("\n---\n", 4);
   if (end < 0) throw new Error("Frontmatter sin cierre en " + file);
   const fm = {};
-  for (const line of raw.slice(4, end).split("\n")) {
+  const lines = raw.slice(4, end).split("\n");
+  let i = 0;
+  while (i < lines.length) {
+    const line = lines[i];
     const trimmed = line.trim();
-    if (!trimmed || trimmed.startsWith("#")) continue;
-    const i = trimmed.indexOf(":");
-    if (i < 1) continue;
-    const key = trimmed.slice(0, i).trim();
-    let value = trimmed.slice(i + 1).trim();
-    if (
-      (value.startsWith('"') && value.endsWith('"')) ||
-      (value.startsWith("'") && value.endsWith("'"))
-    ) {
-      value = JSON.parse(value.startsWith("'") ? '"' + value.slice(1, -1) + '"' : value);
+    if (!trimmed || trimmed.startsWith("#")) {
+      i += 1;
+      continue;
     }
-    fm[key] = value;
+    if (trimmed === "faq:") {
+      const parsed = parseFaqBlock(lines, i + 1, file);
+      fm.faq = parsed.faq;
+      i = parsed.next;
+      continue;
+    }
+    if (trimmed.startsWith("faq:")) {
+      throw new Error("faq debe ser una lista YAML en " + file);
+    }
+    const colon = trimmed.indexOf(":");
+    if (colon < 1) {
+      i += 1;
+      continue;
+    }
+    const key = trimmed.slice(0, colon).trim();
+    fm[key] = unquoteYaml(trimmed.slice(colon + 1));
+    i += 1;
   }
+  if (fm.tags) fm.tags = parseTags(fm.tags);
   return { fm, body: raw.slice(end + 5) };
 }
 
@@ -280,6 +362,8 @@ function loadPosts() {
       dateIso: dates.iso,
       image: fm.image.startsWith("/") ? fm.image : "/" + fm.image,
       imageAlt: fm.image_alt || fm.title,
+      tags: Array.isArray(fm.tags) ? fm.tags : parseTags(fm.tags),
+      faq: Array.isArray(fm.faq) ? fm.faq : [],
       bodyMd: body,
       bodyHtml: markdownToHtml(body),
       words,
@@ -331,7 +415,7 @@ function faviconAndFonts() {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,600&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/styles.css">
-<link rel="stylesheet" href="/assets/css/la-ciencia.css">
+<link rel="stylesheet" href="/assets/css/la-ciencia.css?v=20261220a">
 <link rel="alternate" type="application/rss+xml" title="La ciencia del suelo — SPICe Agro" href="${SITE}/la-ciencia/feed.xml">
 <link rel="stylesheet" href="/assets/css/site-header.css">
 <script src="/assets/js/site-header.js?v=20261008e" defer></script>`;
@@ -490,6 +574,157 @@ function orgJson() {
   };
 }
 
+function personJson() {
+  return {
+    "@type": "Person",
+    "@id": PERSON_ID,
+    name: AUTHOR_NAME,
+    jobTitle: AUTHOR_JOB,
+    image: SITE + AUTHOR_IMAGE,
+    url: AUTHOR_TEAM_URL,
+    affiliation: {
+      "@type": "Organization",
+      name: "South Pacific Isotope Centre SpA",
+      alternateName: "SPICe Lab",
+      url: "https://www.spicelab.cl",
+    },
+    worksFor: { "@id": ORG_ID },
+    sameAs: [AUTHOR_TEAM_URL, AUTHOR_SCHOLAR_URL, "https://www.spicelab.cl"],
+  };
+}
+
+function topicText(post) {
+  return [post.slug, post.title, post.description, (post.tags || []).join(" ")]
+    .join(" ")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+}
+
+function serviceLinksFor(post) {
+  const hay = topicText(post);
+  const links = [];
+  const add = (item) => {
+    if (!links.some((link) => link.href === item.href)) links.push(item);
+  };
+
+  if (
+    /suelo|\bph\b|\bcic\b|fosforo|muestre|analisis|acidez|encal|laboratorio|trumao|andisol|cation|nutrient|compact|drenaje|infiltr|compost|materia organica/.test(
+      hay
+    )
+  ) {
+    add({
+      href: "/analisis-de-suelo.html",
+      label: "Análisis de suelo",
+      blurb: "Si necesitas un diagnóstico de tu predio, el equipo muestrea en terreno e interpreta el resultado para tu huerto.",
+    });
+  }
+  if (/huerto|invernadero|rentab|hr35|hr55|cultivo|siembra|rotacion|market garden|biointens|almácigo|almacigo/.test(hay)) {
+    add({
+      href: "/huerto-rentable.html",
+      label: "Huerto Rentable",
+      blurb: "El programa lleva estos criterios de suelo, clima y diseño a un invernadero con acompañamiento técnico.",
+    });
+  }
+  if (/suelo vivo|regenerativ|compost|indicador|materia organica|bioinsumo|salud del suelo|lombriz/.test(hay)) {
+    add({
+      href: "/seminario-suelo-vivo.html",
+      label: "Seminario Suelo Vivo",
+      blurb: "El seminario profundiza en salud del suelo, materia orgánica y manejo regenerativo en el sur de Chile.",
+    });
+  }
+  if (/academia|curso|aprender|planificacion|registro|calendario|formacion/.test(hay) || links.length === 0) {
+    add({
+      href: "/academia.html",
+      label: "Academia SPICe Agro",
+      blurb: "La Academia recorre suelo, nutrición y planificación del huerto en un curso a tu ritmo.",
+    });
+  }
+  if (links.length === 1 && links[0].href !== "/academia.html") {
+    add({
+      href: "/academia.html",
+      label: "Academia SPICe Agro",
+      blurb: "La Academia recorre suelo, nutrición y planificación del huerto en un curso a tu ritmo.",
+    });
+  }
+  return links.slice(0, 3);
+}
+
+function renderFaq(post) {
+  if (!post.faq.length) return "";
+  const items = post.faq
+    .map(
+      (item, index) => `      <details class="article-faq__item"${index === 0 ? " open" : ""}>
+        <summary>${escapeHtml(item.q)}</summary>
+        <p>${escapeHtml(item.a)}</p>
+      </details>`
+    )
+    .join("\n");
+  return `  <section class="article-faq" aria-labelledby="faq-heading">
+    <div class="wrap">
+      <span class="mono eyebrow">Preguntas frecuentes</span>
+      <h2 id="faq-heading">Lo esencial de este artículo</h2>
+${items}
+    </div>
+  </section>`;
+}
+
+function renderServiceLinks(post) {
+  const links = serviceLinksFor(post);
+  if (!links.length) return "";
+  const items = links
+    .map(
+      (link) => `        <li>
+          <a href="${link.href}">${escapeHtml(link.label)}</a>
+          <p>${escapeHtml(link.blurb)}</p>
+        </li>`
+    )
+    .join("\n");
+  return `  <aside class="article-services" aria-labelledby="services-heading">
+    <div class="wrap">
+      <span class="mono eyebrow">Siguiente paso</span>
+      <h2 id="services-heading">Llevar esta ciencia a tu huerto</h2>
+      <ul>
+${items}
+      </ul>
+    </div>
+  </aside>`;
+}
+
+function renderAuthorBio() {
+  return `  <aside class="author-bio" aria-labelledby="author-bio-name">
+    <div class="wrap">
+      <div class="author-bio__card">
+        <img src="${AUTHOR_IMAGE}" alt="${AUTHOR_NAME}, geoquímico y fundador de SPICe Lab" width="96" height="96" decoding="async">
+        <div>
+          <span class="mono eyebrow">Autor</span>
+          <h2 id="author-bio-name">${AUTHOR_NAME}</h2>
+          <p class="author-bio__role">${AUTHOR_JOB}</p>
+          <p>Geoquímico formado en la University of Queensland, con postdoctorado en Princeton University. Fundó SPICe Lab (South Pacific Isotope Centre SpA) en Lanco, Región de Los Ríos, y dirige SPICe Agro para llevar esa ciencia del laboratorio al huerto.</p>
+          <p class="author-bio__links"><a href="${AUTHOR_TEAM_URL}">Equipo de SPICe Lab</a> · <a href="${AUTHOR_SCHOLAR_URL}">Google Scholar</a></p>
+        </div>
+      </div>
+    </div>
+  </aside>`;
+}
+
+function faqJson(post) {
+  return {
+    "@type": "FAQPage",
+    "@id": post.url + "#faq",
+    url: post.url,
+    inLanguage: "es-CL",
+    mainEntity: post.faq.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.a,
+      },
+    })),
+  };
+}
+
 function renderIndex(posts) {
   const latest = posts[0];
   const title = "La ciencia del suelo — Blog de SPICe Agro";
@@ -630,9 +865,7 @@ ${footer()}
 function renderArticle(post, posts) {
   const related = relatedArticles(post, posts);
   const title = post.title + " — SPICe Agro";
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
+  const graph = [
       {
         "@type": "BlogPosting",
         "@id": post.url + "#article",
@@ -643,10 +876,11 @@ function renderArticle(post, posts) {
         dateModified: post.dateIso,
         inLanguage: "es-CL",
         mainEntityOfPage: post.url,
-        author: { "@id": ORG_ID },
+        author: { "@id": PERSON_ID },
         publisher: { "@id": ORG_ID },
         wordCount: post.words,
       },
+      personJson(),
       orgJson(),
       {
         "@type": "BreadcrumbList",
@@ -656,7 +890,11 @@ function renderArticle(post, posts) {
           { "@type": "ListItem", position: 3, name: post.title, item: post.url },
         ],
       },
-    ],
+    ];
+  if (post.faq.length) graph.push(faqJson(post));
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": graph,
   };
 
   const relatedHtml = related
@@ -683,7 +921,7 @@ ${trackingHead()}
 <title>${escapeHtml(title)}</title>
 <meta name="description" content="${escapeHtml(post.description)}">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
-<meta name="author" content="SPICe Lab">
+<meta name="author" content="${AUTHOR_NAME}">
 <link rel="canonical" href="${post.url}">
 
 <meta property="og:type" content="article">
@@ -725,7 +963,7 @@ ${headerPartial()}
 
   <div class="article-cover">
     <div class="wrap">
-      <img src="${post.image}" alt="${escapeHtml(post.imageAlt)}" width="1536" height="1024" decoding="async">
+      <img src="${post.image}" alt="${escapeHtml(post.imageAlt)}" width="1536" height="1024" decoding="async" fetchpriority="high">
     </div>
   </div>
 
@@ -734,6 +972,10 @@ ${headerPartial()}
 ${post.bodyHtml}
     </div>
   </article>
+
+${renderFaq(post)}
+${renderServiceLinks(post)}
+${renderAuthorBio()}
 
   <section class="related" aria-label="Artículos relacionados">
     <div class="wrap">

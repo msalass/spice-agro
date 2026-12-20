@@ -15,6 +15,8 @@ Eso escribe:
 - `la-ciencia/feed.xml` — RSS
 - `sitemap.xml`
 
+`/llms.txt` vive en la raíz del sitio y resume SPICe Agro, las páginas principales y los artículos pilar para buscadores con IA.
+
 Netlify ejecuta el mismo comando en cada deploy.
 
 ## Artículo nuevo
@@ -29,6 +31,9 @@ date: "2026-12-20T15:00:00.000Z"
 description: "Resumen de una o dos frases para SEO y el índice."
 image: "/assets/img/la-ciencia/titulo-del-articulo-cover.webp"
 image_alt: "Título del artículo"
+faq:
+  - q: "¿Pregunta frecuente del artículo?"
+    a: "Respuesta breve, tomada solo del contenido del artículo."
 ---
 
 Párrafo de apertura.
@@ -44,6 +49,8 @@ Cuerpo en Markdown: párrafos, `##`, `###`, **negrita**, listas y [enlaces](/la-
 5. Haz commit de el Markdown, la imagen y los HTML generados, y push a `main`.
 
 El `slug` debe coincidir con el nombre del archivo. No publiques precios de análisis de suelo.
+
+El campo `faq` es opcional. Si está presente, el build agrega una sección visible de preguntas frecuentes y un bloque `FAQPage` en el JSON-LD. Cada ítem necesita `q` y `a`.
 
 ## URLs antiguas
 
