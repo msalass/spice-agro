@@ -153,17 +153,25 @@
     });
   }
 
+  function socialLink(href, label, name, svg) {
+    return '<a href="' + href + '" target="_blank" rel="noopener noreferrer" aria-label="' + label + '">' + svg + "<span>" + name + "</span></a>";
+  }
+
   function socialMarkup() {
+    var wa = '<svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 29l8.2-1.6c1.7.9 3.7 1.4 5.8 1.4 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-4.8 1 1-4.7-.2-.4c-1-1.6-1.5-3.4-1.5-5.3C5 9.5 9.5 5 16 5s11 4.5 11 10-4.9 9.8-11 9.8zm5.5-7.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.8-1.6.1-.2.1-.4 0-.5 0-.2-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6 1.9.8 2.7.9 3.6.8.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4z"/></svg>';
+    var ig = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>';
+    var yt = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M23 12.2s0-3.2-.4-4.6c-.2-.9-.9-1.6-1.8-1.8C18.2 5.4 12 5.4 12 5.4s-6.2 0-8.8.4c-.9.2-1.6.9-1.8 1.8C1 9 1 12.2 1 12.2s0 3.2.4 4.6c.2.9.9 1.6 1.8 1.8 2.6.4 8.8.4 8.8.4s6.2 0 8.8-.4c.9-.2 1.6-.9 1.8-1.8.4-1.4.4-4.6.4-4.6zM9.8 15.5v-6.6l6.2 3.3-6.2 3.3z"/></svg>';
+    var fb = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M14.5 8.5V6.8c0-.7.5-1.3 1.3-1.3H17V3h-2.2C12.2 3 11 4.6 11 6.8v1.7H9v2.7h2V21h3.5v-9.8h2.3l.4-2.7h-2.7z"/></svg>';
+    var tt = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M14.2 3h2.3c.2 1.7 1.2 3.2 2.8 4v2.4c-1.1-.1-2.1-.5-3-1.1v6.2c0 3.2-2.6 5.7-5.8 5.5-2.8-.2-5-2.6-4.9-5.4.1-2.8 2.4-5 5.2-5 .3 0 .6 0 .9.1v2.5c-.3-.1-.6-.2-.9-.2-1.5 0-2.7 1.3-2.6 2.8.1 1.4 1.3 2.5 2.7 2.5 1.5 0 2.7-1.2 2.7-2.7V3z"/></svg>';
+    var li = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.88 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8.5h4V23h-4V8.5zM8.5 8.5h3.8v2h.05c.53-1 1.84-2.05 3.79-2.05 4.05 0 4.8 2.67 4.8 6.14V23h-4v-6.6c0-1.57-.03-3.6-2.19-3.6-2.2 0-2.53 1.71-2.53 3.48V23h-4V8.5z"/></svg>';
     return (
       '<nav class="site-social" aria-label="Redes y contacto de SPICe">' +
-        '<a href="https://wa.me/56971540665" target="_blank" rel="noopener" aria-label="WhatsApp de SPICe Agro, +56 9 7154 0665">' +
-          '<svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 29l8.2-1.6c1.7.9 3.7 1.4 5.8 1.4 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-4.8 1 1-4.7-.2-.4c-1-1.6-1.5-3.4-1.5-5.3C5 9.5 9.5 5 16 5s11 4.5 11 10-4.9 9.8-11 9.8zm5.5-7.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.8-1.6.1-.2.1-.4 0-.5 0-.2-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6 1.9.8 2.7.9 3.6.8.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4z"/></svg>' +
-          "<span>WhatsApp</span>" +
-        "</a>" +
-        '<a href="https://www.linkedin.com/company/south-pacific-isotope-centre/" target="_blank" rel="noopener" aria-label="LinkedIn de SPICe Lab, Centro de Isótopos del Pacífico Sur">' +
-          '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.88 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8.5h4V23h-4V8.5zM8.5 8.5h3.8v2h.05c.53-1 1.84-2.05 3.79-2.05 4.05 0 4.8 2.67 4.8 6.14V23h-4v-6.6c0-1.57-.03-3.6-2.19-3.6-2.2 0-2.53 1.71-2.53 3.48V23h-4V8.5z"/></svg>' +
-          "<span>LinkedIn</span>" +
-        "</a>" +
+        socialLink("https://wa.me/56971540665", "WhatsApp de SPICe Agro, +56 9 7154 0665", "WhatsApp", wa) +
+        socialLink("https://www.instagram.com/spicelab.chile/", "Instagram de SPICe, spicelab.chile", "Instagram", ig) +
+        socialLink("https://www.youtube.com/@SPICe-Chile", "YouTube de SPICe Chile", "YouTube", yt) +
+        socialLink("https://www.facebook.com/profile.php?id=61575461287919", "Facebook de SPICe Lab", "Facebook", fb) +
+        socialLink("https://www.tiktok.com/@spice.lab.chile", "TikTok de SPICe Lab, spice.lab.chile", "TikTok", tt) +
+        socialLink("https://www.linkedin.com/company/south-pacific-isotope-centre/", "LinkedIn de SPICe Lab, Centro de Isótopos del Pacífico Sur", "LinkedIn", li) +
       "</nav>"
     );
   }
@@ -173,8 +181,8 @@
     var style = doc.createElement("style");
     style.id = "site-social-style";
     style.textContent =
-      ".site-social{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:1.15rem 0 0}" +
-      ".site-social a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid rgba(25,31,57,.16);background:#fffbdc;color:#191f39;font:600 .92rem/1 'Hanken Grotesk',system-ui,sans-serif;text-decoration:none}" +
+      ".site-social{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:flex-start;height:auto;margin:1.15rem 0 0}" +
+      ".site-social a{display:inline-flex;align-items:center;gap:8px;min-width:44px;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid rgba(25,31,57,.16);background:#fffbdc;color:#191f39;font:600 .92rem/1 'Hanken Grotesk',system-ui,sans-serif;text-decoration:none}" +
       ".site-social a:hover{border-color:#317286;color:#317286}" +
       ".site-social a:focus-visible{outline:3px solid rgba(203,152,49,.55);outline-offset:2px}" +
       ".site-social svg{flex:none}" +
