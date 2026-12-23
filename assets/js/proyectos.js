@@ -38,7 +38,7 @@
     if (img.isConnected) img.replaceWith(next);
     else stage.insertBefore(next, stage.querySelector(".proy-lb-next"));
     img = next;
-    title.textContent = current.place + ", " + current.region;
+    title.textContent = current.title || (current.place + ", " + current.region);
     count.textContent = (index + 1) + " / " + photos.length;
     [photoAt(index + 1), photoAt(index - 1)].forEach(function (photo) {
       var pre = new Image();
@@ -86,7 +86,11 @@
     current = projects[id];
     if (!current || !current.photos.length) return;
     opener = button || null;
-    show(0);
+    var start = 0;
+    if (button && button.hasAttribute("data-proy-index")) {
+      start = parseInt(button.getAttribute("data-proy-index"), 10) || 0;
+    }
+    show(start);
     setScrollLock(true);
     dialog.showModal();
     dialog.querySelector(".proy-lb-close").focus();
