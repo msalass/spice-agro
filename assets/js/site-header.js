@@ -3,7 +3,7 @@
   var api = factory();
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (typeof document !== "undefined") {
-    var start = function () { api.mount(document); };
+    var start = function () { api.mount(document); api.mountSocial(document); };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
     else start();
   }
@@ -153,11 +153,65 @@
     });
   }
 
+  function socialMarkup() {
+    return (
+      '<nav class="site-social" aria-label="Redes y contacto de SPICe">' +
+        '<a href="https://wa.me/56971540665" target="_blank" rel="noopener" aria-label="WhatsApp de SPICe Agro, +56 9 7154 0665">' +
+          '<svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 29l8.2-1.6c1.7.9 3.7 1.4 5.8 1.4 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-4.8 1 1-4.7-.2-.4c-1-1.6-1.5-3.4-1.5-5.3C5 9.5 9.5 5 16 5s11 4.5 11 10-4.9 9.8-11 9.8zm5.5-7.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.8-1.6.1-.2.1-.4 0-.5 0-.2-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6 1.9.8 2.7.9 3.6.8.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4z"/></svg>' +
+          "<span>WhatsApp</span>" +
+        "</a>" +
+        '<a href="https://www.linkedin.com/company/south-pacific-isotope-centre/" target="_blank" rel="noopener" aria-label="LinkedIn de SPICe Lab, Centro de Isótopos del Pacífico Sur">' +
+          '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.88 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8.5h4V23h-4V8.5zM8.5 8.5h3.8v2h.05c.53-1 1.84-2.05 3.79-2.05 4.05 0 4.8 2.67 4.8 6.14V23h-4v-6.6c0-1.57-.03-3.6-2.19-3.6-2.2 0-2.53 1.71-2.53 3.48V23h-4V8.5z"/></svg>' +
+          "<span>LinkedIn</span>" +
+        "</a>" +
+      "</nav>"
+    );
+  }
+
+  function ensureSocialStyle(doc) {
+    if (doc.getElementById("site-social-style")) return;
+    var style = doc.createElement("style");
+    style.id = "site-social-style";
+    style.textContent =
+      ".site-social{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:1.15rem 0 0}" +
+      ".site-social a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid rgba(25,31,57,.16);background:#fffbdc;color:#191f39;font:600 .92rem/1 'Hanken Grotesk',system-ui,sans-serif;text-decoration:none}" +
+      ".site-social a:hover{border-color:#317286;color:#317286}" +
+      ".site-social a:focus-visible{outline:3px solid rgba(203,152,49,.55);outline-offset:2px}" +
+      ".site-social svg{flex:none}" +
+      ".site-social--on-dark{margin-top:1.35rem}" +
+      ".site-social-bar{padding:1.1rem 0 1.4rem;border-top:1px solid rgba(29,34,51,.12)}" +
+      ".site-social-bar .wrap,.site-social-bar{max-width:1160px;margin-left:auto;margin-right:auto;padding-left:clamp(1.25rem,5vw,2.5rem);padding-right:clamp(1.25rem,5vw,2.5rem)}";
+    doc.head.appendChild(style);
+  }
+
+  function mountSocial(doc) {
+    if (!doc || !doc.body || doc.body.getAttribute("data-site-social") === "1") return;
+    doc.body.setAttribute("data-site-social", "1");
+    ensureSocialStyle(doc);
+    if (doc.querySelector("footer .site-social")) return;
+    var footer = doc.querySelector("footer");
+    var wrap = footer && (footer.querySelector(".wrap") || footer);
+    if (footer && wrap) {
+      var legal = wrap.querySelector(".legal, .foot-legal");
+      var holder = doc.createElement("div");
+      holder.innerHTML = socialMarkup();
+      var nav = holder.firstChild;
+      if (legal) wrap.insertBefore(nav, legal);
+      else wrap.appendChild(nav);
+      return;
+    }
+    var bar = doc.createElement("div");
+    bar.className = "site-social-bar";
+    bar.innerHTML = socialMarkup();
+    doc.body.appendChild(bar);
+  }
+
   return {
     NARROW: NARROW,
     COARSE: COARSE,
     isTapMode: isTapMode,
     onParentClick: onParentClick,
-    mount: mount
+    mount: mount,
+    mountSocial: mountSocial
   };
 });
