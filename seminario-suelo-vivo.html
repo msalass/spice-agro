@@ -311,9 +311,17 @@ gtag('config', 'AW-18018765001');
     .hero h1{font-size:2.6rem;}
     .price-top .amount{font-size:2.9rem;}
   }
+
+  .ensenanza-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+  .ensenanza-grid figure{margin:0;border-radius:12px;overflow:hidden;background:#fff;border:1px solid rgba(25,31,57,.08)}
+  .ensenanza-grid img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
+  .ensenanza-grid figcaption{padding:.65rem .8rem .8rem;font-size:.86rem;color:#555b6b;background:#fff}
+  @media (max-width:880px){
+    .ensenanza-grid{grid-template-columns:1fr}
+  }
 </style>
   <link rel="stylesheet" href="/assets/css/site-header.css">
-  <script src="/assets/js/site-header.js?v=20261008e" defer></script>
+  <script src="/assets/js/site-header.js?v=20261223e" defer></script>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -441,6 +449,27 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <path d="M0,74 C300,54 540,54 720,70 C960,90 1180,90 1440,72 L1440,90 L0,90 Z" fill="#fbf8ee"/>
   </svg>
 </header>
+
+<!-- ===================== EN EL HUERTO ===================== -->
+<section class="sec-cream">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">En el huerto</span>
+      <h2>Aprender mirando el cultivo</h2>
+      <p>Las jornadas de SPICe Agro ocurren frente a las camas: se observa el suelo, el cultivo y el manejo, sin pantallas de por medio.</p>
+    </div>
+    <div class="ensenanza-grid">
+      <figure>
+        <img src="/assets/images/ensenanza/ensenanza-huerto-01-de-espaldas-800.webp?v=20261223e" srcset="/assets/images/ensenanza/ensenanza-huerto-01-de-espaldas-800.webp?v=20261223e 800w, /assets/images/ensenanza/ensenanza-huerto-01-de-espaldas.webp?v=20261223e 1600w" sizes="(max-width: 880px) calc(100vw - 2.6rem), 520px" width="1600" height="900" loading="lazy" decoding="async" alt="Grupo de estudiantes de espaldas mirando las camas de cultivo">
+        <figcaption>El grupo observa las camas de cultivo, de espaldas a la cámara.</figcaption>
+      </figure>
+      <figure>
+        <img src="/assets/images/ensenanza/ensenanza-huerto-02-ensenando-camas-800.webp?v=20261223e" srcset="/assets/images/ensenanza/ensenanza-huerto-02-ensenando-camas-800.webp?v=20261223e 800w, /assets/images/ensenanza/ensenanza-huerto-02-ensenando-camas.webp?v=20261223e 1600w" sizes="(max-width: 880px) calc(100vw - 2.6rem), 520px" width="1600" height="900" loading="lazy" decoding="async" alt="Jornada educativa junto a las camas de cultivo, con el grupo inclinado sobre las plantas">
+        <figcaption>En la cama, se mira de cerca el cultivo y el suelo.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
 
 <!-- ===================== MIENTRAS TANTO ===================== -->
 <section class="sec-paper">
