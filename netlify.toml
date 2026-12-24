@@ -169,6 +169,12 @@
   force = true
 
 [[redirects]]
+  from = "/newsletter"
+  to = "/newsletter.html"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/gracias"
   to = "/gracias.html"
   status = 301

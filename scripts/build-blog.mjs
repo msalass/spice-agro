@@ -38,6 +38,7 @@ const STATIC_SITEMAP = [
   { loc: SITE + "/la-ciencia.html", lastmod: null, changefreq: "weekly", priority: "0.8" },
   { loc: SITE + "/proyectos.html", lastmod: "2026-10-04", changefreq: "monthly", priority: "0.7" },
   { loc: SITE + "/analisis-de-suelo.html", lastmod: "2026-09-17", changefreq: "monthly", priority: "0.9" },
+  { loc: SITE + "/newsletter.html", lastmod: "2026-12-24", changefreq: "monthly", priority: "0.6" },
 ];
 
 const FORBIDDEN = [
@@ -417,8 +418,8 @@ function faviconAndFonts() {
 <link rel="stylesheet" href="/assets/css/styles.css">
 <link rel="stylesheet" href="/assets/css/la-ciencia.css?v=20261220a">
 <link rel="alternate" type="application/rss+xml" title="La ciencia del suelo — SPICe Agro" href="${SITE}/la-ciencia/feed.xml">
-<link rel="stylesheet" href="/assets/css/site-header.css">
-<script src="/assets/js/site-header.js?v=20261223e" defer></script>`;
+<link rel="stylesheet" href="/assets/css/site-header.css?v=20261224a">
+<script src="/assets/js/site-header.js?v=20261224a" defer></script>`;
 }
 
 function markSprite() {

@@ -34,8 +34,8 @@ describe("header único", function () {
     for (const file of htmlFiles) {
       const html = fs.readFileSync(file, "utf8");
       assert.strictEqual(headerBlock(html), PARTIAL, path.relative(ROOT, file));
-      assert.ok(html.includes('href="/assets/css/site-header.css"'), file);
-      assert.ok(html.includes('src="/assets/js/site-header.js'), file);
+      assert.ok(html.includes('href="/assets/css/site-header.css?v=20261224a"'), file);
+      assert.ok(html.includes('src="/assets/js/site-header.js?v=20261224a"'), file);
     }
   });
 
@@ -51,6 +51,7 @@ describe("header único", function () {
       "La ciencia",
       "Huerto",
       "SPICe Lab ↗",
+      "Suscríbete",
       "Análisis de suelo ›"
     ];
     let from = 0;
@@ -69,6 +70,7 @@ describe("header único", function () {
     assert.match(PARTIAL, /<a href="\/la-ciencia\.html">La ciencia<\/a>/);
     assert.match(PARTIAL, /<a href="https:\/\/huerto\.spicelab\.cl">Huerto<\/a>/);
     assert.match(PARTIAL, /<a class="sh-ext" href="https:\/\/www\.spicelab\.cl" target="_blank" rel="noopener">SPICe Lab ↗<\/a>/);
+    assert.match(PARTIAL, /<a href="\/newsletter\.html">Suscríbete<\/a>/);
     assert.match(PARTIAL, /<a class="sh-cta" href="\/analisis-de-suelo\.html">Análisis de suelo ›<\/a>/);
     const cta = PARTIAL.match(/<a class="sh-cta"[^>]*>[^<]+<\/a>/)[0];
     assert.doesNotMatch(cta, /\$|CLP|000|precio/i);
