@@ -1,7 +1,7 @@
 ---
 title: "Déficit de presión de vapor (DPV) en invernadero: la métrica que ordena riego, ventilación y sanidad"
 slug: "deficit-presion-vapor-invernadero-hortalizas"
-date: "2026-12-28T15:00:00.000Z"
+date: "2026-12-21T15:00:00Z"
 description: "Qué es el déficit de presión de vapor (DPV o VPD), por qué supera a mirar temperatura y humedad por separado, y cómo manejarlo en invernaderos del sur de Chile."
 image: "/assets/img/la-ciencia/deficit-presion-vapor-invernadero-hortalizas-cover.webp"
 image_alt: "Interior luminoso de invernadero hortícola en el sur de Chile con tomates tutorados y ventilación lateral abierta"

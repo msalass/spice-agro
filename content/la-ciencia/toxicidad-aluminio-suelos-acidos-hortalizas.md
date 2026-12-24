@@ -1,7 +1,7 @@
 ---
 title: "Toxicidad por aluminio en suelos ácidos: cómo detectarla y proteger tus hortalizas"
 slug: "toxicidad-aluminio-suelos-acidos-hortalizas"
-date: "2026-12-27T15:00:00.000Z"
+date: "2026-12-20T15:00:00Z"
 description: "Por qué el aluminio intercambiable frena el crecimiento radicular en suelos trumaos del sur de Chile, qué umbrales revisar en el laboratorio y cómo corregirlo sin sobredosificar cal."
 image: "/assets/img/la-ciencia/toxicidad-aluminio-suelos-acidos-hortalizas-cover.webp"
 image_alt: "Manos sosteniendo suelo volcánico trumao del sur de Chile junto a raíces finas de plántulas hortícolas"

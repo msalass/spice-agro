@@ -1,7 +1,7 @@
 ---
 title: "Pudrición apical del tomate: por qué aparece incluso con calcio en el suelo y cómo frenarla"
 slug: "pudricion-apical-tomate-calcio-riego-invernadero"
-date: "2026-12-30T15:00:00.000Z"
+date: "2026-12-23T15:00:00Z"
 description: "Por qué la pudrición apical (mancha negra en la base del tomate) es un desorden fisiológico ligado al transporte de calcio por xilema, al riego irregular y al clima del invernadero, y cómo prevenirla en el sur de Chile."
 image: "/assets/img/la-ciencia/pudricion-apical-tomate-calcio-riego-invernadero-cover.webp"
 image_alt: "Racimos de tomates verdes y rojos en invernadero con cinta de riego por goteo sobre suelo oscuro"

@@ -1,7 +1,7 @@
 ---
 title: "Boro y micronutrientes en suelos volcánicos: por qué faltan en el sur de Chile y cómo manejarlos sin toxicidad"
 slug: "boro-micronutrientes-suelos-volcanicos-huerto"
-date: "2026-12-29T15:00:00.000Z"
+date: "2026-12-22T15:00:00Z"
 description: "Cómo los minerales volcánicos y la lluvia invernal condicionan la disponibilidad de boro y otros micronutrientes en trumaos del sur de Chile, qué síntomas vigilar en brásicas y por qué nunca conviene aplicar boro a ciegas."
 image: "/assets/img/la-ciencia/boro-micronutrientes-suelos-volcanicos-huerto-cover.webp"
 image_alt: "Brócoli y coliflor sanos creciendo en suelo volcánico oscuro trumao en un huerto del sur de Chile"

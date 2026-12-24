@@ -1,7 +1,7 @@
 ---
 title: "Solarización y biofumigación de suelo en verano: qué funciona realmente en huertos del sur de Chile"
 slug: "solarizacion-biofumigacion-suelo-verano-huerto"
-date: "2026-12-31T15:00:00.000Z"
+date: "2026-12-24T12:00:00Z"
 description: "Cómo combinar radiación solar de verano, humedad del suelo y residuos de brásicas (biofumigación) para reducir patógenos y banco de malezas en invernadero y aire libre, y qué límites considerar a los 39°S."
 image: "/assets/img/la-ciencia/solarizacion-biofumigacion-suelo-verano-huerto-cover.webp"
 image_alt: "Plástico transparente de solarización tensado sobre camas de suelo húmedo en verano junto a restos picados de mostaza y brásicas"
