@@ -78,6 +78,32 @@
   white-space:nowrap;
 }
 #site-header .sh-cta:hover{background:#d9a128;color:var(--sh-navy)!important}
+#site-header .sh-links a.sh-sub{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-weight:600;
+  font-size:.86rem;
+  padding:7px 12px;
+  border-radius:100px;
+  border:1.5px solid rgba(203,152,49,.9);
+  background:rgba(203,152,49,.12);
+  color:var(--sh-navy)!important;
+  white-space:nowrap;
+  transition:background .2s,border-color .2s,color .2s;
+}
+#site-header .sh-links a.sh-sub svg{flex:none;display:block}
+#site-header .sh-links a.sh-sub:hover,
+#site-header .sh-links a.sh-sub:focus-visible{
+  background:var(--sh-ochre);
+  border-color:var(--sh-ochre);
+  color:var(--sh-navy)!important;
+}
+#site-header .sh-links a.sh-sub.sh-current{
+  background:rgba(203,152,49,.22);
+  color:var(--sh-navy)!important;
+  font-weight:600;
+}
 #site-header .sh-toggle{
   display:none;
   background:none;
@@ -149,6 +175,7 @@
   #site-header .sh-links{gap:12px}
   #site-header .sh-links a{font-size:.86rem}
   #site-header .sh-cta{padding:9px 14px;font-size:.88rem}
+  #site-header .sh-links a.sh-sub{padding:6px 10px;font-size:.82rem}
   #site-header .sh-brand-tag{display:none}
 }
 
@@ -173,6 +200,14 @@
   #site-header .sh-links a,
   #site-header .sh-cta{display:block;padding:.9rem .2rem}
   #site-header .sh-cta{text-align:center;border-radius:100px;margin:.4rem 0 0;padding:12px 18px}
+  #site-header .sh-links a.sh-sub{
+    display:flex;
+    justify-content:center;
+    width:100%;
+    margin:.55rem 0 .15rem;
+    padding:12px 18px;
+    font-size:.95rem;
+  }
   #site-header .sh-dd>a{display:flex;justify-content:space-between}
   #site-header .sh-dd::after{display:none}
   #site-header .sh-dd-menu{

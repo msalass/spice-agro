@@ -9,7 +9,12 @@ const ROOT = path.join(__dirname, "..");
 
 test("el menú lleva a la página de la lista regenerativa", () => {
   const header = fs.readFileSync(path.join(ROOT, "partials/site-header.html"), "utf8");
-  assert.match(header, /<a href="\/newsletter\.html">Suscríbete<\/a>/);
+  assert.match(header, /<a class="sh-sub" href="\/newsletter\.html">[\s\S]*Suscríbete<\/a>/);
+  assert.match(header, /<rect x="3" y="5" width="18" height="14"/);
+
+  const css = fs.readFileSync(path.join(ROOT, "assets/css/site-header.css"), "utf8");
+  assert.match(css, /#site-header \.sh-links a\.sh-sub\{/);
+  assert.match(css, /#site-header \.sh-links a\.sh-sub:hover/);
 
   const page = fs.readFileSync(path.join(ROOT, "newsletter.html"), "utf8");
   assert.match(page, /<form name="lista-regenerativa"[^>]*action="\/gracias-lista.html"/);
@@ -20,12 +25,18 @@ test("el menú lleva a la página de la lista regenerativa", () => {
   assert.match(page, /name="email"/);
   assert.match(page, /name="region"/);
   assert.match(page, /name="bot-field"/);
-  assert.match(page, /href="\/assets\/css\/site-header\.css\?v=20261224a"/);
-  assert.match(page, /src="\/assets\/js\/site-header\.js\?v=20261224a"/);
+  assert.match(page, /lanco-outdoor-lab-08/);
+  assert.match(page, /Artículos nuevos de La ciencia/);
+  assert.match(page, /Consejos prácticos para tu huerto/);
+  assert.match(page, /Noticias de SPICe Agro/);
+  assert.match(page, /Sin spam, puedes darte de baja cuando quieras/);
+  assert.match(page, /href="\/assets\/css\/site-header\.css\?v=20261224b"/);
+  assert.match(page, /src="\/assets\/js\/site-header\.js\?v=20261224b"/);
   assert.doesNotMatch(page, /\$\s*\d/);
+  assert.doesNotMatch(page, /suscriptor|testimonio|\d+\s*personas/i);
 
   const ciencia = fs.readFileSync(path.join(ROOT, "la-ciencia/que-es-cic-del-suelo.html"), "utf8");
-  assert.match(ciencia, /href="\/newsletter\.html">Suscríbete/);
+  assert.match(ciencia, /href="\/newsletter\.html"><svg[\s\S]*Suscríbete<\/a>/);
 
   const toml = fs.readFileSync(path.join(ROOT, "netlify.toml"), "utf8");
   assert.match(toml, /from = "\/newsletter"/);
