@@ -46,7 +46,7 @@ test("la función se llama submission-created y usa CommonJS", () => {
 });
 
 test("el formulario lista-regenerativa sigue en Netlify Forms y apunta a gracias-lista", () => {
-  const pages = ["index.html", "la-ciencia.html", "la-ciencia/que-mide-analisis-de-suelo.html"];
+  const pages = ["index.html", "newsletter.html", "la-ciencia.html", "la-ciencia/que-mide-analisis-de-suelo.html"];
   for (const page of pages) {
     const html = fs.readFileSync(path.join(ROOT, page), "utf8");
     assert.match(html, /<form name="lista-regenerativa"[^>]*action="\/gracias-lista.html"/);

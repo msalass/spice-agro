@@ -171,7 +171,7 @@ describe("blog La ciencia", function () {
   it("el sitemap y el RSS cubren los artículos", function () {
     const sitemap = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
     const feed = fs.readFileSync(path.join(ARTICLES, "feed.xml"), "utf8");
-    assert.equal((sitemap.match(/<loc>/g) || []).length, 11 + sources.length);
+    assert.equal((sitemap.match(/<loc>/g) || []).length, 12 + sources.length);
     assert.equal((feed.match(/<item>/g) || []).length, sources.length);
     for (const name of sources) {
       const slug = name.replace(/\.md$/, "");
