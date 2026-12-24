@@ -9,7 +9,9 @@ const ROOT = path.join(__dirname, "..");
 
 test("el menú lleva a la página de la lista regenerativa", () => {
   const header = fs.readFileSync(path.join(ROOT, "partials/site-header.html"), "utf8");
-  assert.match(header, /<a class="sh-sub" href="\/newsletter\.html">[\s\S]*Suscríbete<\/a>/);
+  assert.match(header, /aria-label="Únete a nuestra comunidad"/);
+  assert.match(header, /Únete a la comunidad/);
+  assert.match(header, /Únete a nuestra comunidad/);
   assert.match(header, /<rect x="3" y="5" width="18" height="14"/);
 
   const css = fs.readFileSync(path.join(ROOT, "assets/css/site-header.css"), "utf8");
@@ -30,13 +32,17 @@ test("el menú lleva a la página de la lista regenerativa", () => {
   assert.match(page, /Consejos prácticos para tu huerto/);
   assert.match(page, /Noticias de SPICe Agro/);
   assert.match(page, /Sin spam, puedes darte de baja cuando quieras/);
-  assert.match(page, /href="\/assets\/css\/site-header\.css\?v=20261224b"/);
-  assert.match(page, /src="\/assets\/js\/site-header\.js\?v=20261224b"/);
+  assert.match(page, /<title>Únete a la comunidad — SPICe Agro<\/title>/);
+  assert.match(page, /Comunidad SPICe Agro/);
+  assert.match(page, /<h1>Únete a nuestra comunidad<\/h1>/);
+  assert.match(page, /href="\/assets\/css\/site-header\.css\?v=20261224c"/);
+  assert.match(page, /src="\/assets\/js\/site-header\.js\?v=20261224c"/);
   assert.doesNotMatch(page, /\$\s*\d/);
   assert.doesNotMatch(page, /suscriptor|testimonio|\d+\s*personas/i);
 
   const ciencia = fs.readFileSync(path.join(ROOT, "la-ciencia/que-es-cic-del-suelo.html"), "utf8");
-  assert.match(ciencia, /href="\/newsletter\.html"><svg[\s\S]*Suscríbete<\/a>/);
+  assert.match(ciencia, /href="\/newsletter\.html" aria-label="Únete a nuestra comunidad"/);
+  assert.match(ciencia, /Únete a la comunidad/);
 
   const toml = fs.readFileSync(path.join(ROOT, "netlify.toml"), "utf8");
   assert.match(toml, /from = "\/newsletter"/);

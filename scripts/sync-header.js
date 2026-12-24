@@ -11,8 +11,8 @@ const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..");
 const PARTIAL = path.join(ROOT, "partials", "site-header.html");
-const CSS_TAG = '<link rel="stylesheet" href="/assets/css/site-header.css?v=20261224b">';
-const JS_TAG = '<script src="/assets/js/site-header.js?v=20261224b" defer></script>';
+const CSS_TAG = '<link rel="stylesheet" href="/assets/css/site-header.css?v=20261224c">';
+const JS_TAG = '<script src="/assets/js/site-header.js?v=20261224c" defer></script>';
 const MARKER = /<!-- SITE-HEADER:START -->[\s\S]*?<!-- SITE-HEADER:END -->/;
 
 function walkHtml(dir, out) {
