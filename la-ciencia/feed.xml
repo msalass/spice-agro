@@ -5,7 +5,47 @@
     <link>https://agro.spicelab.cl/la-ciencia.html</link>
     <description>Geoquímica aplicada al huerto: suelo vivo, nutrición mineral y agricultura regenerativa de pequeña escala.</description>
     <language>es-cl</language>
-    <lastBuildDate>Fri, 18 Dec 2026 02:01:42 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 15:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Solarización y biofumigación de suelo en verano: qué funciona realmente en huertos del sur de Chile</title>
+      <link>https://agro.spicelab.cl/la-ciencia/solarizacion-biofumigacion-suelo-verano-huerto.html</link>
+      <guid isPermaLink="true">https://agro.spicelab.cl/la-ciencia/solarizacion-biofumigacion-suelo-verano-huerto.html</guid>
+      <pubDate>Thu, 31 Dec 2026 15:00:00 GMT</pubDate>
+      <description>Cómo combinar radiación solar de verano, humedad del suelo y residuos de brásicas (biofumigación) para reducir patógenos y banco de malezas en invernadero y aire libre, y qué límites considerar a los 39°S.</description>
+      <enclosure url="https://agro.spicelab.cl/assets/img/la-ciencia/solarizacion-biofumigacion-suelo-verano-huerto-cover.webp" type="image/webp" length="267602"/>
+    </item>
+    <item>
+      <title>Pudrición apical del tomate: por qué aparece incluso con calcio en el suelo y cómo frenarla</title>
+      <link>https://agro.spicelab.cl/la-ciencia/pudricion-apical-tomate-calcio-riego-invernadero.html</link>
+      <guid isPermaLink="true">https://agro.spicelab.cl/la-ciencia/pudricion-apical-tomate-calcio-riego-invernadero.html</guid>
+      <pubDate>Wed, 30 Dec 2026 15:00:00 GMT</pubDate>
+      <description>Por qué la pudrición apical (mancha negra en la base del tomate) es un desorden fisiológico ligado al transporte de calcio por xilema, al riego irregular y al clima del invernadero, y cómo prevenirla en el sur de Chile.</description>
+      <enclosure url="https://agro.spicelab.cl/assets/img/la-ciencia/pudricion-apical-tomate-calcio-riego-invernadero-cover.webp" type="image/webp" length="311484"/>
+    </item>
+    <item>
+      <title>Boro y micronutrientes en suelos volcánicos: por qué faltan en el sur de Chile y cómo manejarlos sin toxicidad</title>
+      <link>https://agro.spicelab.cl/la-ciencia/boro-micronutrientes-suelos-volcanicos-huerto.html</link>
+      <guid isPermaLink="true">https://agro.spicelab.cl/la-ciencia/boro-micronutrientes-suelos-volcanicos-huerto.html</guid>
+      <pubDate>Tue, 29 Dec 2026 15:00:00 GMT</pubDate>
+      <description>Cómo los minerales volcánicos y la lluvia invernal condicionan la disponibilidad de boro y otros micronutrientes en trumaos del sur de Chile, qué síntomas vigilar en brásicas y por qué nunca conviene aplicar boro a ciegas.</description>
+      <enclosure url="https://agro.spicelab.cl/assets/img/la-ciencia/boro-micronutrientes-suelos-volcanicos-huerto-cover.webp" type="image/webp" length="207564"/>
+    </item>
+    <item>
+      <title>Déficit de presión de vapor (DPV) en invernadero: la métrica que ordena riego, ventilación y sanidad</title>
+      <link>https://agro.spicelab.cl/la-ciencia/deficit-presion-vapor-invernadero-hortalizas.html</link>
+      <guid isPermaLink="true">https://agro.spicelab.cl/la-ciencia/deficit-presion-vapor-invernadero-hortalizas.html</guid>
+      <pubDate>Mon, 28 Dec 2026 15:00:00 GMT</pubDate>
+      <description>Qué es el déficit de presión de vapor (DPV o VPD), por qué supera a mirar temperatura y humedad por separado, y cómo manejarlo en invernaderos del sur de Chile.</description>
+      <enclosure url="https://agro.spicelab.cl/assets/img/la-ciencia/deficit-presion-vapor-invernadero-hortalizas-cover.webp" type="image/webp" length="323424"/>
+    </item>
+    <item>
+      <title>Toxicidad por aluminio en suelos ácidos: cómo detectarla y proteger tus hortalizas</title>
+      <link>https://agro.spicelab.cl/la-ciencia/toxicidad-aluminio-suelos-acidos-hortalizas.html</link>
+      <guid isPermaLink="true">https://agro.spicelab.cl/la-ciencia/toxicidad-aluminio-suelos-acidos-hortalizas.html</guid>
+      <pubDate>Sun, 27 Dec 2026 15:00:00 GMT</pubDate>
+      <description>Por qué el aluminio intercambiable frena el crecimiento radicular en suelos trumaos del sur de Chile, qué umbrales revisar en el laboratorio y cómo corregirlo sin sobredosificar cal.</description>
+      <enclosure url="https://agro.spicelab.cl/assets/img/la-ciencia/toxicidad-aluminio-suelos-acidos-hortalizas-cover.webp" type="image/webp" length="172064"/>
+    </item>
     <item>
       <title>Compost maduro versus inmaduro: cómo distinguirlos</title>
       <link>https://agro.spicelab.cl/la-ciencia/compost-maduro-versus-inmaduro.html</link>
