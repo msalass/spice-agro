@@ -11,9 +11,11 @@ node scripts/build-blog.mjs
 Eso escribe:
 
 - `la-ciencia/<slug>.html` — página del artículo
-- `la-ciencia.html` — índice con los 96+ enlaces en HTML
+- `la-ciencia.html` — índice con los enlaces canónicos `.html`
 - `la-ciencia/feed.xml` — RSS
 - `sitemap.xml`
+- `index.html` — bloque «Últimos artículos de La Ciencia» en la portada
+- `_redirects` — 301 de `/la-ciencia/<slug>` a `/la-ciencia/<slug>.html`
 
 `/llms.txt` vive en la raíz del sitio y resume SPICe Agro, las páginas principales y los artículos pilar para buscadores con IA.
 
@@ -55,3 +57,5 @@ El campo `faq` es opcional. Si está presente, el build agrega una sección visi
 ## URLs antiguas
 
 Los enlaces `https://agro.spicelab.cl/la-ciencia.html?post=<slug>` redirigen con 301 a `/la-ciencia/<slug>.html`. El índice también redirige `?post=` y `#post=` en el navegador.
+
+Las URL sin extensión `/la-ciencia/<slug>` también redirigen con 301 a `/la-ciencia/<slug>.html`. El sitemap, el RSS, las canonical y los enlaces internos usan siempre la versión `.html`. Netlify Pretty URLs queda desactivado en `netlify.toml` para que el deploy no vuelva a quitar esa extensión.

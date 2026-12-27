@@ -22,7 +22,7 @@ spice-agro/
 ├── sitemap.xml
 ├── content/la-ciencia/         # fuentes Markdown del blog
 ├── la-ciencia/                 # artículos HTML generados + feed.xml
-├── scripts/build-blog.mjs      # regenera el blog
+├── scripts/build-blog.mjs      # regenera el blog, la portada y _redirects
 ├── docs/BLOG_WORKFLOW.md
 ├── .gitignore
 └── assets/

@@ -3,9 +3,21 @@
 # Sitio estático. El blog «La ciencia» se genera con scripts/build-blog.mjs.
 # =====================================================================
 
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
 [build]
   publish = "."
   command = "node scripts/build-blog.mjs"
+
+# Pretty URLs reescribe los href .html a rutas sin extensión y sirve ambas
+# con 200. El sitemap, el RSS y las canonical usan .html, así que hay que
+# dejar esas URL intactas. Las rutas limpias de las páginas principales
+# siguen redirigiendo con las reglas 301 de más abajo.
+[build.processing]
+  skip_processing = false
+
+[build.processing.html]
+  pretty_urls = false
 
 [functions]
   directory = "netlify/functions"
@@ -150,6 +162,11 @@
   status = 301
   force = true
 
+# Artículos: /la-ciencia/<slug> → /la-ciencia/<slug>.html
+# Las reglas concretas las escribe scripts/build-blog.mjs en /_redirects
+# (Netlify las lee antes que este archivo). Así no se toca /la-ciencia/feed.xml
+# ni las URL que ya terminan en .html, y no hay bucles.
+
 [[redirects]]
   from = "/analisis-de-suelo"
   to = "/analisis-de-suelo.html"
@@ -247,6 +264,12 @@
 
 [[redirects]]
   from = "/package.json"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/_redirects"
   to = "/404.html"
   status = 404
   force = true

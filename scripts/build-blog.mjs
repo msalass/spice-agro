@@ -9,6 +9,8 @@
  *   la-ciencia.html
  *   la-ciencia/feed.xml
  *   sitemap.xml
+ *   index.html (bloque de últimos artículos)
+ *   _redirects (301 de /la-ciencia/<slug> a la URL canónica .html)
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -26,8 +28,12 @@ const AUTHOR_IMAGE = "/assets/images/marcos-salas-profile.webp";
 const AUTHOR_TEAM_URL = "https://www.spicelab.cl/equipo/";
 const AUTHOR_SCHOLAR_URL = "https://scholar.google.com/citations?user=skWigjoAAAAJ";
 
+const HOME_LATEST_COUNT = 4;
+const HOME_START = "<!-- HOME-CIENCIA:START -->";
+const HOME_END = "<!-- HOME-CIENCIA:END -->";
+
 const STATIC_SITEMAP = [
-  { loc: SITE + "/", lastmod: "2026-09-17", changefreq: "weekly", priority: "1.0" },
+  { loc: SITE + "/", lastmod: "2026-12-27", changefreq: "weekly", priority: "1.0" },
   { loc: SITE + "/huerto-rentable.html", lastmod: "2026-09-17", changefreq: "weekly", priority: "0.9" },
   { loc: SITE + "/huerto-rentable-35.html", lastmod: "2026-09-17", changefreq: "weekly", priority: "0.8" },
   { loc: SITE + "/huerto-rentable-55.html", lastmod: "2026-09-17", changefreq: "weekly", priority: "0.8" },
@@ -185,6 +191,10 @@ function rewriteLinks(text) {
     .replace(
       /https?:\/\/agro\.spicelab\.cl(\/[^\s)"']*)/gi,
       "$1"
+    )
+    .replace(
+      /\/la-ciencia\/([a-z0-9]+(?:-[a-z0-9]+)*)(?!\.html)(?![a-z0-9._-])/g,
+      "/la-ciencia/$1.html"
     );
 }
 
@@ -1024,6 +1034,71 @@ ${items}
 `;
 }
 
+function renderHomeLatest(posts) {
+  const latest = posts.slice(0, HOME_LATEST_COUNT);
+  const cards = latest
+    .map((post, index) => {
+      const loading = index === 0 ? "eager" : "lazy";
+      return `        <li>
+          <a class="home-ciencia-card" href="${post.path}">
+            <img src="${post.image}" alt="${escapeHtml(post.imageAlt)}" width="1536" height="1024" loading="${loading}" decoding="async">
+            <div>
+              <time datetime="${post.dateIso}">${escapeHtml(post.dateDisplay)}</time>
+              <h3>${escapeHtml(post.title)}</h3>
+              <p>${escapeHtml(post.description)}</p>
+            </div>
+          </a>
+        </li>`;
+    })
+    .join("\n");
+
+  return `${HOME_START}
+<section class="home-ciencia" id="ultimos-articulos" aria-labelledby="ultimos-articulos-titulo">
+  <div class="wrap">
+    <div class="home-ciencia-head">
+      <div>
+        <span class="mono eyebrow">La ciencia</span>
+        <h2 id="ultimos-articulos-titulo">Últimos artículos de La Ciencia</h2>
+        <p>En La Ciencia reunimos lo que medimos en el suelo y en el laboratorio, explicado con calma para el huerto del sur. Por eso dejamos aquí los textos más recientes, para que partas por lo que acabamos de publicar. Además, si quieres seguir el hilo completo, el índice de artículos está a un clic.</p>
+      </div>
+      <a class="btn" href="/la-ciencia.html">Ver todos los artículos ›</a>
+    </div>
+    <ul class="home-ciencia-grid">
+${cards}
+    </ul>
+  </div>
+</section>
+${HOME_END}`;
+}
+
+function updateHomepage(posts) {
+  const file = path.join(ROOT, "index.html");
+  const html = read(file);
+  const start = html.indexOf(HOME_START);
+  const end = html.indexOf(HOME_END);
+  if (start < 0 || end < 0 || end < start) {
+    throw new Error("Faltan los marcadores HOME-CIENCIA en index.html");
+  }
+  const next =
+    html.slice(0, start) + renderHomeLatest(posts) + html.slice(end + HOME_END.length);
+  assertSafe("index.html", next);
+  write(file, next);
+}
+
+function renderRedirects(posts) {
+  const lines = [
+    "# Generado por scripts/build-blog.mjs — no editar a mano.",
+    "# /la-ciencia/<slug> responde 301 a la URL canónica .html.",
+    "# /la-ciencia/feed.xml y las URL que ya traen .html no pasan por estas reglas.",
+    "",
+  ];
+  for (const post of posts) {
+    lines.push("/la-ciencia/" + post.slug + "  /la-ciencia/" + post.slug + ".html  301!");
+  }
+  lines.push("");
+  return lines.join("\n");
+}
+
 function renderSitemap(posts) {
   const latest = posts[0].dateYmd;
   const urls = STATIC_SITEMAP.map((entry) => {
@@ -1095,6 +1170,11 @@ function main() {
 
   const sitemap = renderSitemap(posts);
   write(path.join(ROOT, "sitemap.xml"), sitemap);
+
+  const redirects = renderRedirects(posts);
+  write(path.join(ROOT, "_redirects"), redirects);
+
+  updateHomepage(posts);
 
   console.log("Blog generado: " + posts.length + " artículos.");
 }
