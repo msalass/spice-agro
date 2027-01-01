@@ -25,8 +25,8 @@ describe("blog La ciencia", function () {
   const pages = fs.readdirSync(ARTICLES).filter((name) => name.endsWith(".html"));
 
   it("tiene una fuente, una página y una portada por artículo", function () {
-    assert.equal(sources.length, 101);
-    assert.equal(pages.length, 101);
+    assert.equal(sources.length, 106);
+    assert.equal(pages.length, 106);
     for (const name of sources) {
       const slug = name.replace(/\.md$/, "");
       assert.ok(fs.existsSync(path.join(ARTICLES, slug + ".html")), slug);

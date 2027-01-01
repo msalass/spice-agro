@@ -5,7 +5,47 @@
     <link>https://agro.spicelab.cl/la-ciencia.html</link>
     <description>Geoquímica aplicada al huerto: suelo vivo, nutrición mineral y agricultura regenerativa de pequeña escala.</description>
     <language>es-cl</language>
-    <lastBuildDate>Thu, 24 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 11:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Tipburn en lechuga: por qué se queman los bordes internos aunque haya calcio en el suelo</title>
+      <link>https://agro.spicelab.cl/la-ciencia/tipburn-lechuga-calcio-transpiracion.html</link>
+      <guid isPermaLink="true">https://agro.spicelab.cl/la-ciencia/tipburn-lechuga-calcio-transpiracion.html</guid>
+      <pubDate>Thu, 31 Dec 2026 11:00:00 GMT</pubDate>
+      <description>El tipburn de la lechuga es una deficiencia localizada de calcio en hojas jóvenes que casi no transpiran. Puede aparecer con calcio suficiente en el suelo si el crecimiento es rápido y el microclima dentro de la cabeza frena el flujo de agua.</description>
+      <enclosure url="https://agro.spicelab.cl/assets/img/la-ciencia/tipburn-lechuga-calcio-transpiracion-cover.webp" type="image/webp" length="103380"/>
+    </item>
+    <item>
+      <title>Temperatura del suelo y germinación de hortalizas: qué medir antes de sembrar en el sur</title>
+      <link>https://agro.spicelab.cl/la-ciencia/temperatura-suelo-germinacion-hortalizas.html</link>
+      <guid isPermaLink="true">https://agro.spicelab.cl/la-ciencia/temperatura-suelo-germinacion-hortalizas.html</guid>
+      <pubDate>Wed, 30 Dec 2026 15:00:00 GMT</pubDate>
+      <description>La semilla no germina según el calendario, sino según la temperatura del suelo. En el sur de Chile, un suelo frío atrasa la emergencia y un suelo demasiado caliente puede inhibir la germinación de la lechuga.</description>
+      <enclosure url="https://agro.spicelab.cl/assets/img/la-ciencia/temperatura-suelo-germinacion-hortalizas-cover.webp" type="image/webp" length="89218"/>
+    </item>
+    <item>
+      <title>Micorrizas arbusculares en hortalizas: cuándo ayudan a la fertilidad biológica y cuándo no</title>
+      <link>https://agro.spicelab.cl/la-ciencia/micorrizas-arbusculares-hortalizas-fertilidad.html</link>
+      <guid isPermaLink="true">https://agro.spicelab.cl/la-ciencia/micorrizas-arbusculares-hortalizas-fertilidad.html</guid>
+      <pubDate>Tue, 29 Dec 2026 15:00:00 GMT</pubDate>
+      <description>Las micorrizas arbusculares pueden ampliar la absorción de fósforo y otros nutrientes, pero la respuesta de la hortaliza no siempre es positiva. El beneficio depende del fósforo disponible, del manejo y de si la simbiosis realmente está funcionando.</description>
+      <enclosure url="https://agro.spicelab.cl/assets/img/la-ciencia/micorrizas-arbusculares-hortalizas-fertilidad-cover.webp" type="image/webp" length="148182"/>
+    </item>
+    <item>
+      <title>Potasio en hortalizas de suelos volcánicos: por qué falta, cómo leerlo y qué no conviene hacer</title>
+      <link>https://agro.spicelab.cl/la-ciencia/potasio-hortalizas-suelos-volcanicos.html</link>
+      <guid isPermaLink="true">https://agro.spicelab.cl/la-ciencia/potasio-hortalizas-suelos-volcanicos.html</guid>
+      <pubDate>Mon, 28 Dec 2026 15:00:00 GMT</pubDate>
+      <description>El potasio total del suelo puede ser alto y aun así poco disponible. En hortalizas, su déficit afecta el transporte de azúcares, la calidad de cosecha y la tolerancia al estrés; la corrección parte por el potasio intercambiable, no por una dosis fija.</description>
+      <enclosure url="https://agro.spicelab.cl/assets/img/la-ciencia/potasio-hortalizas-suelos-volcanicos-cover.webp" type="image/webp" length="188700"/>
+    </item>
+    <item>
+      <title>Lixiviación de nitratos en el sur lluvioso: por qué se pierde el nitrógeno y cómo retenerlo en el huerto</title>
+      <link>https://agro.spicelab.cl/la-ciencia/lixiviacion-nitratos-lluvia-sur-chile.html</link>
+      <guid isPermaLink="true">https://agro.spicelab.cl/la-ciencia/lixiviacion-nitratos-lluvia-sur-chile.html</guid>
+      <pubDate>Sun, 27 Dec 2026 15:00:00 GMT</pubDate>
+      <description>El nitrato se mueve con el agua que percola. En huertos de Los Ríos, con lluvia alta y suelos volcánicos, la pérdida ocurre cuando hay nitrógeno mineral disponible y el suelo queda sin raíces activas.</description>
+      <enclosure url="https://agro.spicelab.cl/assets/img/la-ciencia/lixiviacion-nitratos-lluvia-sur-chile-cover.webp" type="image/webp" length="161306"/>
+    </item>
     <item>
       <title>Solarización y biofumigación de suelo en verano: qué funciona realmente en huertos del sur de Chile</title>
       <link>https://agro.spicelab.cl/la-ciencia/solarizacion-biofumigacion-suelo-verano-huerto.html</link>

@@ -2,6 +2,11 @@
 # /la-ciencia/<slug> responde 301 a la URL canónica .html.
 # /la-ciencia/feed.xml y las URL que ya traen .html no pasan por estas reglas.
 
+/la-ciencia/tipburn-lechuga-calcio-transpiracion  /la-ciencia/tipburn-lechuga-calcio-transpiracion.html  301!
+/la-ciencia/temperatura-suelo-germinacion-hortalizas  /la-ciencia/temperatura-suelo-germinacion-hortalizas.html  301!
+/la-ciencia/micorrizas-arbusculares-hortalizas-fertilidad  /la-ciencia/micorrizas-arbusculares-hortalizas-fertilidad.html  301!
+/la-ciencia/potasio-hortalizas-suelos-volcanicos  /la-ciencia/potasio-hortalizas-suelos-volcanicos.html  301!
+/la-ciencia/lixiviacion-nitratos-lluvia-sur-chile  /la-ciencia/lixiviacion-nitratos-lluvia-sur-chile.html  301!
 /la-ciencia/solarizacion-biofumigacion-suelo-verano-huerto  /la-ciencia/solarizacion-biofumigacion-suelo-verano-huerto.html  301!
 /la-ciencia/pudricion-apical-tomate-calcio-riego-invernadero  /la-ciencia/pudricion-apical-tomate-calcio-riego-invernadero.html  301!
 /la-ciencia/boro-micronutrientes-suelos-volcanicos-huerto  /la-ciencia/boro-micronutrientes-suelos-volcanicos-huerto.html  301!
