@@ -428,8 +428,8 @@ function faviconAndFonts() {
 <link rel="stylesheet" href="/assets/css/styles.css">
 <link rel="stylesheet" href="/assets/css/la-ciencia.css?v=20261220a">
 <link rel="alternate" type="application/rss+xml" title="La ciencia del suelo — SPICe Agro" href="${SITE}/la-ciencia/feed.xml">
-<link rel="stylesheet" href="/assets/css/site-header.css?v=20261224c">
-<script src="/assets/js/site-header.js?v=20261224c" defer></script>`;
+<link rel="stylesheet" href="/assets/css/site-header.css?v=20270101b">
+<script src="/assets/js/site-header.js?v=20270101b" defer></script>`;
 }
 
 function markSprite() {
