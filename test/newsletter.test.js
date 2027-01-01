@@ -18,7 +18,7 @@ test("el menú lleva a la página de la lista regenerativa", () => {
   assert.match(css, /#site-header \.sh-links a\.sh-sub\{/);
   assert.match(css, /#site-header \.sh-links a\.sh-sub:hover/);
   assert.match(css, /#site-header \.sh-links a\.sh-sub svg\{[^}]*width:15px/);
-  assert.match(css, /#site-header \.sh-links\{[^}]*flex-shrink:0/);
+  assert.match(css, /#site-header \.sh-sub-item\{flex-shrink:0\}/);
 
   const page = fs.readFileSync(path.join(ROOT, "newsletter.html"), "utf8");
   assert.match(page, /<form name="lista-regenerativa"[^>]*action="\/gracias-lista.html"/);
@@ -37,8 +37,8 @@ test("el menú lleva a la página de la lista regenerativa", () => {
   assert.match(page, /<title>Únete a la comunidad — SPICe Agro<\/title>/);
   assert.match(page, /Comunidad SPICe Agro/);
   assert.match(page, /<h1>Únete a nuestra comunidad<\/h1>/);
-  assert.match(page, /href="\/assets\/css\/site-header\.css\?v=20270101a"/);
-  assert.match(page, /src="\/assets\/js\/site-header\.js\?v=20270101a"/);
+  assert.match(page, /href="\/assets\/css\/site-header\.css\?v=20270101b"/);
+  assert.match(page, /src="\/assets\/js\/site-header\.js\?v=20270101b"/);
   assert.doesNotMatch(page, /\$\s*\d/);
   assert.doesNotMatch(page, /suscriptor|testimonio|\d+\s*personas/i);
 

@@ -34,8 +34,8 @@ describe("header único", function () {
     for (const file of htmlFiles) {
       const html = fs.readFileSync(file, "utf8");
       assert.strictEqual(headerBlock(html), PARTIAL, path.relative(ROOT, file));
-      assert.ok(html.includes('href="/assets/css/site-header.css?v=20270101a"'), file);
-      assert.ok(html.includes('src="/assets/js/site-header.js?v=20270101a"'), file);
+      assert.ok(html.includes('href="/assets/css/site-header.css?v=20270101b"'), file);
+      assert.ok(html.includes('src="/assets/js/site-header.js?v=20270101b"'), file);
     }
   });
 
